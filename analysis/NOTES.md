@@ -55,7 +55,30 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
   agree on the models they share, and the Sep 1 2026 card broke that (Mythos 5
   161.29 -> 159.46, Opus 5 162.1 -> 160.73, both well inside their CIs but a
   full ~1.5 points), so the whole file was replaced rather than appended to.
-  - `fable52_card` (current) — the Claude Fable 5.2 & Claude Mythos 5.2
+  - `rsi_paper` (current) — Figure 1 ("The AECI Frontier") of *Recursive
+    Self-Improvement and the Pace of AI Progress*, Anthropic Institute
+    Working Paper 2026-04 (Dec 10 2026), "AECI scores as of 4 December 2026,
+    the data behind Kaplan (2026)". Not a system card, but it is Anthropic's
+    newest published AECI vintage, so the one-vintage rule takes it whole.
+    **The figure is vector, so nothing is digitized from pixels**: every
+    marker's centre was read from the PDF's drawing coordinates (pymupdf
+    `get_drawings()`), calibrated on the ten y gridlines (2.78758 units per
+    AECI point, max residual 0.0002 points) and the seven date ticks
+    (0.30072 units per day, linear in days, residual 0.001 d). Every value
+    lands on a 2-decimal number (124.160, 130.000, 186.320...), i.e. these
+    are the plotted data, not approximations. Markers were matched to labels
+    by colour and date. The figure has **no CIs**, so the CI columns are
+    blank and the AECI view draws no whiskers on this vintage.
+    Versus the Fable 5.2 card, recent models rose 1.2–2.6 (Mythos 5.2 177.12
+    -> 179.44, Opus 5.5 174.78 -> 177.37, Mythos Preview 165.71 -> 167.95)
+    and the METR-calibration models moved −1.2..+0.5 (Opus 4 −1.2, Opus 4.6 +0.5). New in this vintage: an
+    AECI for **Mythos Preview (Early)** (163.97, internal date Feb 24 — the
+    same snapshot METR measured), and internal Models 2 early (172.05),
+    2 (175.75), 4 (181.81), 5 (179.99), 6 (183.59) and 7 (186.32). The
+    figure plots internal release dates; internal->public delays for the 11
+    Claude releases of 2025–26 average 13.45 d (median 8), lengthening lately
+    (Mythos 5.1 26 d, Opus 5.5 14 d, Mythos 5.2 49 d).
+  - Superseded: `fable52_card` — the Claude Fable 5.2 & Claude Mythos 5.2
     system card (Nov 9 2026; uploaded by the owner as a 4-page print of
     pp. 36–39, because assets.claude.com — where Anthropic now hosts the
     cards — is blocked in these sessions), §2.3.5. Anthropic refit on a
@@ -324,6 +347,37 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
     card's own fits: 15.3/yr breaking to 28.7/yr at Oct 2025 (1.88x, 95% CI
     1.62–2.28x), or 16.2/yr with a +8.8 jump at Mythos Preview; both include
     its internal model.
+- **AECI vintage swap, Dec 11 2026 (RSI working paper) — and the chart's
+  one per-model exception, Model 7.**
+  - *Uniform consequences.* Mythos Preview (Early) now has both a METR run
+    (17.4 h p50) and a measured AECI, so it joins the AECI->TH fit: n 7 -> 8,
+    and the first calibration point from the frontier era. The fit flattens
+    from 4.48 to 4.87 AECI points per doubling (R² 0.997 -> 0.988), and even
+    with the point inside it the line over-predicts it (25.2 h fitted vs 17.4 h
+    measured). ECI<->AECI: -26.46 + 1.1909*ECI (n=10, R² 0.989). Claude
+    predictions fell 4–19% (Mythos Preview +2%): Mythos 5.2 254 -> 228 h, Fable 5.2 307 -> 250 h,
+    Opus 5.5 177 -> 170 h, Mythos 5.1 127 -> 114 h. ECI-side fits unchanged.
+  - *Model 7 (unreleased) — DELIBERATE EXCEPTION, owner's call.* The chart's
+    scope rule is "models with a public release or a METR run" (it is why
+    the Fable 5.2 card's Internal Model was left out). Model 7 has neither;
+    it is added anyway, alone — Models 2 early, 2, 4, 5 and 6 from the same
+    figure stay out. It is dated by its internal date (Nov 10) + the mean
+    internal->public delay of the Mythos-class releases in the figure
+    (Preview 6 d, Mythos 5 9 d, 5.1 26 d, 5.2 49 d = 22.5 d, rounded up) =
+    Dec 3 2026 — already past on the day it was added, with no release. Its
+    AECI is measured, so it routes through the AECI fit: **607 h p50 / 90 h
+    p80**. Measured effect: no conversion fit changes (no METR run, no public
+    ECI); the AECI frontier trend goes 22.04 -> 22.84 pts/yr (n=14 -> 15,
+    +3.6%); it becomes the AECI frontier record and the anchored-trend point
+    in all three views (its ECI, 178.67, is imputed). For comparison, the
+    uniform alternative of adding all six internal models (same delay rule)
+    gives 23.8/yr and takes Mythos 5.2 off the AECI frontier. Visible in the
+    UI via the name "Model 7 (unreleased)" and a sentence in both views'
+    footnotes. To undo: drop its row from `aeci_systemcards.csv` and its
+    MODELS/PREDICTED_DATES entries; nothing else refers to it.
+  - *Frontier trends:* AECI 20.6 -> 22.84 pts/yr (22.04 without Model 7);
+    the paper's own fit, which includes the internal models, is 15.3/yr
+    breaking to 32.3/yr at Oct 2025. ECI unchanged at 16.6.
 - **METR inside the ECI (checked Oct 4 2026): measured, small, left alone.**
   Epoch's index takes METR Time Horizons' average task score as one of its
   60 benchmarks, so every METR-tested model's public ECI partly encodes the
@@ -476,7 +530,9 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
   Oct 4 it is Opus 5.5 in all three views (predicted TH, measured ECI and
   AECI). Since Nov 9 it is Mythos 5.2 in all three views (predicted TH,
   imputed ECI 172.14, measured AECI); since Nov 13, Fable 5.2 in the TH and
-  ECI views (predicted TH, measured ECI 173.44). With "show tested models only" on, derived points are hidden
+  ECI views (predicted TH, measured ECI 173.44); since Dec 11, Model 7
+  (unreleased) in all three (predicted TH, imputed ECI 178.67, measured
+  AECI). With "show tested models only" on, derived points are hidden
   and the anchor reverts to the newest measured point.
 - **Finance-chart colors**: labs shared with the capability chart keep their
   color (same entity, same hue, both charts; the open-weights gold covers
@@ -601,7 +657,10 @@ plain fetchers on
   rate. The Opus 5.5 card fit 14.7/yr with a one-time +5.9 jump (or 14.4 ->
   22.2/yr with a Sep 2025 break); the current Fable 5.2 card fits 16.2/yr +
   8.8 jump, or 15.3 -> 28.7/yr with an Oct 2025 break, and now prefers the
-  slope change. Which (if any) the pin should track is an open call.
+  slope change; the Dec 2026 RSI paper reports 15.3 -> 32.3/yr with an Oct
+  2025 break. Which (if any) the pin should track is an open call.
+- The current AECI vintage (RSI paper) publishes no CIs, so AECI whiskers
+  are gone until a vintage with CIs replaces it.
 - Re-derive Epoch's Nov 2026 ECI scores from `processed_data_for_eci.csv`
   (see "METR inside the ECI") so the METR-circularity check is measured
   again rather than indicative.

@@ -85,34 +85,35 @@ const M = M_RAW.map(m => ({ ...m, p: m.p/60, lo: m.lo/60, hi: m.hi/60, p80: m.p8
 const FITS = {
   eciP50:   { a: -16.5076, b: 0.144896 },
   eciP80:   { a: -17.8934, b: 0.142849 },
-  aeciP50:  { a: -17.7834, b: 0.154788 },
-  aeciP80:  { a: -18.9814, b: 0.149976 },
-  eciAeci:  { a: -17.5812, b: 1.129642 },
+  aeciP50:  { a: -16.0190, b: 0.142344 },
+  aeciP80:  { a: -17.6920, b: 0.141066 },
+  eciAeci:  { a: -26.4589, b: 1.190935 },
   eciP50Lab: { b: 0.147233, anthropic: -16.6713, google: -17.0772, openai: -16.9352 },
   eciP80Lab: { b: 0.142049, anthropic: -17.7636, google: -17.7134, openai: -17.8095 },
 };
 const PRED_RAW = [
   { n: "DeepSeek-R1",     d: "2025-01-20", basis: "ECI 138.59 (pooled ECI fit; no deepseek METR data)", p: 35.644702, p80: 6.712512, l: "deepseek" },
-  { n: "Sonnet 4.5",      d: "2025-09-29", basis: "AECI 147.7", p: 160.573767, p80: 23.808872, l: "anthropic" },
-  { n: "Mythos Preview",  d: "2026-04-07", basis: "AECI 165.71", p: 2608.364985, p80: 354.646879, l: "anthropic" },
-  { n: "Opus 4.7",        d: "2026-04-16", basis: "ECI 157.44 (implied AECI 160.3)", p: 1123.705799, p80: 156.837275, l: "anthropic" },
+  { n: "Sonnet 4.5",      d: "2025-09-29", basis: "AECI 147.97", p: 155.035159, p80: 24.085408, l: "anthropic" },
+  { n: "Mythos Preview",  d: "2026-04-07", basis: "AECI 167.95", p: 2664.274500, p80: 403.473144, l: "anthropic" },
+  { n: "Opus 4.7",        d: "2026-04-16", basis: "ECI 157.44 (implied AECI 161.0)", p: 996.606502, p80: 152.262561, l: "anthropic" },
   { n: "GPT-5.5",         d: "2026-04-23", basis: "ECI 160.1 (openai lab-adjusted ECI fit)", p: 762.652989, p80: 138.743706, l: "openai" },
-  { n: "Opus 4.8",        d: "2026-05-28", basis: "ECI 159.94 (implied AECI 163.1)", p: 1739.797311, p80: 239.548601, l: "anthropic" },
-  { n: "Fable 5",         d: "2026-06-09", basis: "ECI 164.13 (implied AECI 167.8)", p: 3619.766920, p80: 487.174305, l: "anthropic" },
-  { n: "Mythos 5",        d: "2026-06-09", basis: "AECI 168.68", p: 4130.683448, p80: 553.659979, l: "anthropic" },
+  { n: "Opus 4.8",        d: "2026-05-28", basis: "ECI 159.94 (implied AECI 164.0)", p: 1522.581384, p80: 231.738194, l: "anthropic" },
+  { n: "Fable 5",         d: "2026-06-09", basis: "ECI 164.13 (implied AECI 169.0)", p: 3097.845192, p80: 468.497786, l: "anthropic" },
+  { n: "Mythos 5",        d: "2026-06-09", basis: "AECI 169.91", p: 3521.638014, p80: 531.976750, l: "anthropic" },
   { n: "GLM-5.2",         d: "2026-06-16", basis: "ECI 153.03 (pooled ECI fit; no zai METR data)", p: 288.849427, p80: 52.810385, l: "zai" },
   { n: "GPT-5.6 Sol",     d: "2026-07-09", basis: "ECI 162.99 (openai lab-adjusted ECI fit)", p: 1167.133173, p80: 209.170703, l: "openai" },
   { n: "Kimi K3",         d: "2026-07-16", basis: "ECI 158.58 (pooled ECI fit; no moonshot METR data)", p: 645.535973, p80: 116.689653, l: "moonshot" },
-  { n: "Opus 5",          d: "2026-07-24", basis: "AECI 169.4", p: 4617.668753, p80: 616.792908, l: "anthropic" },
-  { n: "Fable 5.1",       d: "2026-09-01", basis: "ECI 166.99 (implied AECI 171.1)", p: 5968.489976, p80: 790.891146, l: "anthropic" },
-  { n: "Mythos 5.1",      d: "2026-09-01", basis: "AECI 172.62", p: 7601.200413, p80: 999.700196, l: "anthropic" },
+  { n: "Opus 5",          d: "2026-07-24", basis: "AECI 170.73", p: 3957.641984, p80: 597.213167, l: "anthropic" },
+  { n: "Fable 5.1",       d: "2026-09-01", basis: "ECI 166.99 (implied AECI 172.4)", p: 5030.610458, p80: 757.492399, l: "anthropic" },
+  { n: "Mythos 5.1",      d: "2026-09-01", basis: "AECI 174.58", p: 6846.059141, p80: 1028.008989, l: "anthropic" },
   { n: "GPT-6 Astra",     d: "2026-09-03", basis: "ECI 169.0 (openai lab-adjusted ECI fit)", p: 2827.574333, p80: 491.207470, l: "openai" },
-  { n: "Opus 5.5",        d: "2026-09-22", basis: "AECI 174.78", p: 10619.028031, p80: 1382.160562, l: "anthropic" },
+  { n: "Opus 5.5",        d: "2026-09-22", basis: "AECI 177.37", p: 10183.952746, p80: 1523.787115, l: "anthropic" },
   { n: "GPT-6.1 Sol",     d: "2026-09-29", basis: "ECI 168.48 (openai lab-adjusted ECI fit)", p: 2619.171887, p80: 456.231785, l: "openai" },
   { n: "Gemini 4 Argon",  d: "2026-09-30", basis: "ECI 166.48 (google lab-adjusted ECI fit)", p: 1692.788944, p80: 378.039888, l: "google" },
   { n: "Kimi K3.1 Pro",   d: "2026-10-23", basis: "ECI 161.37 (pooled ECI fit; no moonshot METR data)", p: 967.138860, p80: 173.827880, l: "moonshot" },
-  { n: "Fable 5.2",       d: "2026-11-09", basis: "ECI 173.44 (implied AECI 178.3)", p: 18436.022706, p80: 2358.810994, l: "anthropic" },
-  { n: "Mythos 5.2",      d: "2026-11-09", basis: "AECI 177.12", p: 15254.134327, p80: 1963.230426, l: "anthropic" },
+  { n: "Fable 5.2",       d: "2026-11-09", basis: "ECI 173.44 (implied AECI 180.1)", p: 15013.682629, p80: 2238.627647, l: "anthropic" },
+  { n: "Mythos 5.2",      d: "2026-11-09", basis: "AECI 179.44", p: 13673.580095, p80: 2040.522504, l: "anthropic" },
+  { n: "Model 7 (unreleased)", d: "2026-12-03", basis: "AECI 186.32", p: 36408.160060, p80: 5385.670043, l: "anthropic" },
 ];
 // Hover copy for the prediction-basis buttons. Stats quoted here come from
 // analysis/eci_conversions.py's report and move only when the fits are
@@ -130,8 +131,8 @@ const BASIS_DOC = {
     + "model's tooltip names the route it actually took."],
   aeci: ["AECI — Anthropic's internal index",
     "Puts every model through the AECI fit: ln(horizon) regressed on AECI over "
-    + "the 7 Claude models that have both an AECI and a METR run (R²=0.997; the "
-    + "horizon doubles every 4.48 AECI points). Anthropic publishes AECI only for "
+    + "the 8 Claude models that have both an AECI and a METR run (R²=0.988; the "
+    + "horizon doubles every 4.87 AECI points). Anthropic publishes AECI only for "
     + "its own models, so every non-Anthropic diamond here is a two-step "
     + "extrapolation — public ECI converted to an implied AECI through the fitted "
     + "ECI↔AECI line (n=10 Claude pairs), then pushed through a Claude-only "
@@ -175,51 +176,52 @@ const PRED_BASES = {
 // ECI<->AECI line (eciImp/aeciImp mark imputed values). GENERATED alongside
 // PRED_RAW by --emit-js; verify with --check-html.
 const IDX_RAW = [
-  { n: "GPT-3.5 Instruct",    d: "2022-03-15", eci: 119.0, aeci: 116.85, aeciImp: true, p50: 0.599247, p80: 0.25538, l: "openai" },
-  { n: "GPT-4",               d: "2023-03-14", eci: 121.77, aeci: 119.98, aeciImp: true, p50: 3.987428, p80: 0.889561, l: "openai" },
-  { n: "GPT-4 1106",          d: "2023-11-06", eci: 124.51, aeci: 123.07, eciEst: true, aeciEst: true, p50: 4.044959, p80: 0.783032, l: "openai" },
-  { n: "3 Opus",              d: "2024-03-04", eci: 125.52, aeci: 124.7, aeciLo: 122.9, aeciHi: 126.1, p50: 3.952262, p80: 0.638973, l: "anthropic" },
-  { n: "GPT-4 Turbo",         d: "2024-04-09", eci: 125.82, aeci: 124.55, aeciImp: true, p50: 3.732787, p80: 0.927933, l: "openai" },
-  { n: "GPT-4o",              d: "2024-05-13", eci: 128.16, aeci: 127.19, aeciImp: true, p50: 6.991195, p80: 1.267009, l: "openai" },
-  { n: "Claude 3.5 Sonnet",   d: "2024-06-20", eci: 130.0, aeci: 130.0, aeciLo: 130.0, aeciHi: 130.0, p50: 11.395377, p80: 1.671757, l: "anthropic" },
-  { n: "o1-preview",          d: "2024-09-12", eci: 133.84, aeci: 133.61, aeciImp: true, p50: 20.326586, p80: 4.420545, l: "openai" },
-  { n: "Claude 3.5S v2",      d: "2024-10-22", eci: 133.43, aeci: 133.6, aeciLo: 132.0, aeciHi: 135.0, p50: 20.522872, p80: 2.595677, l: "anthropic" },
-  { n: "o1",                  d: "2024-12-05", eci: 141.16, aeci: 141.88, aeciImp: true, p50: 38.831588, p80: 7.090121, l: "openai" },
-  { n: "DeepSeek-R1",         d: "2025-01-20", eci: 138.59, aeci: 138.98, aeciImp: true, l: "deepseek" },
-  { n: "Claude 3.7",          d: "2025-02-24", eci: 141.0, aeci: 141.5, aeciLo: 139.4, aeciHi: 143.5, p50: 60.388937, p80: 12.09179, l: "anthropic" },
-  { n: "o3",                  d: "2025-04-16", eci: 147.05, aeci: 148.53, aeciImp: true, p50: 119.732634, p80: 29.981603, l: "openai" },
-  { n: "Opus 4",              d: "2025-05-22", eci: 142.9, aeci: 144.7, aeciLo: 142.4, aeciHi: 146.3, p50: 100.366123, p80: 20.429752, l: "anthropic" },
+  { n: "GPT-3.5 Instruct",    d: "2022-03-15", eci: 119.0, aeci: 115.26, aeciImp: true, p50: 0.599247, p80: 0.25538, l: "openai" },
+  { n: "GPT-4",               d: "2023-03-14", eci: 121.77, aeci: 118.56, aeciImp: true, p50: 3.987428, p80: 0.889561, l: "openai" },
+  { n: "GPT-4 1106",          d: "2023-11-06", eci: 124.51, aeci: 121.82, eciEst: true, aeciEst: true, p50: 4.044959, p80: 0.783032, l: "openai" },
+  { n: "3 Opus",              d: "2024-03-04", eci: 125.52, aeci: 124.16, p50: 3.952262, p80: 0.638973, l: "anthropic" },
+  { n: "GPT-4 Turbo",         d: "2024-04-09", eci: 125.82, aeci: 123.38, aeciImp: true, p50: 3.732787, p80: 0.927933, l: "openai" },
+  { n: "GPT-4o",              d: "2024-05-13", eci: 128.16, aeci: 126.17, aeciImp: true, p50: 6.991195, p80: 1.267009, l: "openai" },
+  { n: "Claude 3.5 Sonnet",   d: "2024-06-20", eci: 130.0, aeci: 130.0, p50: 11.395377, p80: 1.671757, l: "anthropic" },
+  { n: "o1-preview",          d: "2024-09-12", eci: 133.84, aeci: 132.94, aeciImp: true, p50: 20.326586, p80: 4.420545, l: "openai" },
+  { n: "Claude 3.5S v2",      d: "2024-10-22", eci: 133.43, aeci: 132.94, p50: 20.522872, p80: 2.595677, l: "anthropic" },
+  { n: "o1",                  d: "2024-12-05", eci: 141.16, aeci: 141.65, aeciImp: true, p50: 38.831588, p80: 7.090121, l: "openai" },
+  { n: "DeepSeek-R1",         d: "2025-01-20", eci: 138.59, aeci: 138.59, aeciImp: true, l: "deepseek" },
+  { n: "Claude 3.7",          d: "2025-02-24", eci: 141.0, aeci: 140.47, p50: 60.388937, p80: 12.09179, l: "anthropic" },
+  { n: "o3",                  d: "2025-04-16", eci: 147.05, aeci: 148.67, aeciImp: true, p50: 119.732634, p80: 29.981603, l: "openai" },
+  { n: "Opus 4",              d: "2025-05-22", eci: 142.9, aeci: 143.49, p50: 100.366123, p80: 20.429752, l: "anthropic" },
   { n: "Opus 4.1",            d: "2025-08-05", eci: 144.84, aeci: 146.04, aeciImp: true, p50: 100.472004, p80: 23.455761, l: "anthropic" },
-  { n: "GPT-5",               d: "2025-08-07", eci: 150.0, aeci: 151.87, aeciImp: true, p50: 203.012577, p80: 38.312431, l: "openai" },
-  { n: "Sonnet 4.5",          d: "2025-09-29", eci: 147.63, aeci: 147.7, aeciLo: 145.7, aeciHi: 149.7, l: "anthropic" },
-  { n: "Gemini 3 Pro",        d: "2025-11-18", eci: 152.98, aeci: 155.23, aeciImp: true, p50: 224.325884, p80: 54.142849, l: "google" },
-  { n: "GPT-5.1 Codex Max",   d: "2025-11-19", eci: 151.77, aeci: 153.86, eciEst: true, aeciEst: true, p50: 223.714694, p80: 50.632499, l: "openai" },
-  { n: "Opus 4.5",            d: "2025-11-24", eci: 151.92, aeci: 152.2, aeciLo: 149.9, aeciHi: 154.6, p50: 292.994594, p80: 49.430584, l: "anthropic" },
-  { n: "GPT-5.2",             d: "2025-12-11", eci: 154.46, aeci: 156.9, aeciImp: true, p50: 352.249302, p80: 66.002649, l: "openai" },
-  { n: "GPT-5.3 Codex",       d: "2026-02-05", eci: 154.8, aeci: 157.29, eciEst: true, aeciEst: true, p50: 349.530732, p80: 54.739407, l: "openai" },
-  { n: "Opus 4.6",            d: "2026-02-05", eci: 156.34, aeci: 157.1, aeciLo: 155.2, aeciHi: 159.9, p50: 718.80683, p80: 69.874587, l: "anthropic" },
-  { n: "Gemini 3.1 Pro",      d: "2026-02-19", eci: 156.18, aeci: 158.85, aeciImp: true, p50: 384.147435, p80: 89.801503, l: "google" },
-  { n: "Mythos Preview (Early)", d: "2026-02-24", eci: 157.02, aeci: 159.8, eciEst: true, aeciEst: true, p50: 1044.780145, p80: 185.911829, l: "anthropic" },
-  { n: "GPT-5.4",             d: "2026-03-05", eci: 157.85, aeci: 160.73, aeciImp: true, p50: 341.735276, p80: 53.877851, l: "openai" },
-  { n: "Mythos Preview",      d: "2026-04-07", eci: 162.26, aeci: 165.71, eciImp: true, aeciLo: 162.7, aeciHi: 169.65, l: "anthropic" },
-  { n: "Opus 4.7",            d: "2026-04-16", eci: 157.44, aeci: 160.27, aeciImp: true, l: "anthropic" },
-  { n: "GPT-5.5",             d: "2026-04-23", eci: 160.1, aeci: 163.27, aeciImp: true, l: "openai" },
-  { n: "Opus 4.8",            d: "2026-05-28", eci: 159.94, aeci: 163.09, aeciImp: true, l: "anthropic" },
-  { n: "Fable 5",             d: "2026-06-09", eci: 164.13, aeci: 167.83, aeciImp: true, l: "anthropic" },
-  { n: "Mythos 5",            d: "2026-06-09", eci: 164.89, aeci: 168.68, eciImp: true, aeciLo: 165.24, aeciHi: 172.99, l: "anthropic" },
-  { n: "GLM-5.2",             d: "2026-06-16", eci: 153.03, aeci: 155.29, aeciImp: true, l: "zai" },
-  { n: "GPT-5.6 Sol",         d: "2026-07-09", eci: 162.99, aeci: 166.54, aeciImp: true, l: "openai" },
-  { n: "Kimi K3",             d: "2026-07-16", eci: 158.58, aeci: 161.56, aeciImp: true, l: "moonshot" },
-  { n: "Opus 5",              d: "2026-07-24", eci: 164.68, aeci: 169.4, aeciLo: 165.83, aeciHi: 173.89, l: "anthropic" },
-  { n: "Fable 5.1",           d: "2026-09-01", eci: 166.99, aeci: 171.06, aeciImp: true, l: "anthropic" },
-  { n: "Mythos 5.1",          d: "2026-09-01", eci: 168.37, aeci: 172.62, eciImp: true, aeciLo: 168.51, aeciHi: 177.63, l: "anthropic" },
-  { n: "GPT-6 Astra",         d: "2026-09-03", eci: 169.0, aeci: 173.33, aeciImp: true, l: "openai" },
-  { n: "Opus 5.5",            d: "2026-09-22", eci: 168.54, aeci: 174.78, aeciLo: 170.33, aeciHi: 180.29, l: "anthropic" },
-  { n: "GPT-6.1 Sol",         d: "2026-09-29", eci: 168.48, aeci: 172.74, aeciImp: true, l: "openai" },
-  { n: "Gemini 4 Argon",      d: "2026-09-30", eci: 166.48, aeci: 170.48, aeciImp: true, l: "google" },
-  { n: "Kimi K3.1 Pro",       d: "2026-10-23", eci: 161.37, aeci: 164.71, aeciImp: true, l: "moonshot" },
-  { n: "Fable 5.2",           d: "2026-11-09", eci: 173.44, aeci: 178.34, aeciImp: true, l: "anthropic" },
-  { n: "Mythos 5.2",          d: "2026-11-09", eci: 172.36, aeci: 177.12, eciImp: true, aeciLo: 172.42, aeciHi: 182.94, l: "anthropic" },
+  { n: "GPT-5",               d: "2025-08-07", eci: 150.0, aeci: 152.18, aeciImp: true, p50: 203.012577, p80: 38.312431, l: "openai" },
+  { n: "Sonnet 4.5",          d: "2025-09-29", eci: 147.63, aeci: 147.97, l: "anthropic" },
+  { n: "Gemini 3 Pro",        d: "2025-11-18", eci: 152.98, aeci: 155.73, aeciImp: true, p50: 224.325884, p80: 54.142849, l: "google" },
+  { n: "GPT-5.1 Codex Max",   d: "2025-11-19", eci: 151.77, aeci: 154.29, eciEst: true, aeciEst: true, p50: 223.714694, p80: 50.632499, l: "openai" },
+  { n: "Opus 4.5",            d: "2025-11-24", eci: 151.92, aeci: 151.75, p50: 292.994594, p80: 49.430584, l: "anthropic" },
+  { n: "GPT-5.2",             d: "2025-12-11", eci: 154.46, aeci: 157.49, aeciImp: true, p50: 352.249302, p80: 66.002649, l: "openai" },
+  { n: "GPT-5.3 Codex",       d: "2026-02-05", eci: 154.8, aeci: 157.9, eciEst: true, aeciEst: true, p50: 349.530732, p80: 54.739407, l: "openai" },
+  { n: "Opus 4.6",            d: "2026-02-05", eci: 156.34, aeci: 157.63, p50: 718.80683, p80: 69.874587, l: "anthropic" },
+  { n: "Gemini 3.1 Pro",      d: "2026-02-19", eci: 156.18, aeci: 159.54, aeciImp: true, p50: 384.147435, p80: 89.801503, l: "google" },
+  { n: "Mythos Preview (Early)", d: "2026-02-24", eci: 159.9, aeci: 163.97, eciImp: true, p50: 1044.780145, p80: 185.911829, l: "anthropic" },
+  { n: "GPT-5.4",             d: "2026-03-05", eci: 157.85, aeci: 161.53, aeciImp: true, p50: 341.735276, p80: 53.877851, l: "openai" },
+  { n: "Mythos Preview",      d: "2026-04-07", eci: 163.24, aeci: 167.95, eciImp: true, l: "anthropic" },
+  { n: "Opus 4.7",            d: "2026-04-16", eci: 157.44, aeci: 161.04, aeciImp: true, l: "anthropic" },
+  { n: "GPT-5.5",             d: "2026-04-23", eci: 160.1, aeci: 164.21, aeciImp: true, l: "openai" },
+  { n: "Opus 4.8",            d: "2026-05-28", eci: 159.94, aeci: 164.02, aeciImp: true, l: "anthropic" },
+  { n: "Fable 5",             d: "2026-06-09", eci: 164.13, aeci: 169.01, aeciImp: true, l: "anthropic" },
+  { n: "Mythos 5",            d: "2026-06-09", eci: 164.89, aeci: 169.91, eciImp: true, l: "anthropic" },
+  { n: "GLM-5.2",             d: "2026-06-16", eci: 153.03, aeci: 155.79, aeciImp: true, l: "zai" },
+  { n: "GPT-5.6 Sol",         d: "2026-07-09", eci: 162.99, aeci: 167.65, aeciImp: true, l: "openai" },
+  { n: "Kimi K3",             d: "2026-07-16", eci: 158.58, aeci: 162.4, aeciImp: true, l: "moonshot" },
+  { n: "Opus 5",              d: "2026-07-24", eci: 164.68, aeci: 170.73, l: "anthropic" },
+  { n: "Fable 5.1",           d: "2026-09-01", eci: 166.99, aeci: 172.42, aeciImp: true, l: "anthropic" },
+  { n: "Mythos 5.1",          d: "2026-09-01", eci: 168.81, aeci: 174.58, eciImp: true, l: "anthropic" },
+  { n: "GPT-6 Astra",         d: "2026-09-03", eci: 169.0, aeci: 174.81, aeciImp: true, l: "openai" },
+  { n: "Opus 5.5",            d: "2026-09-22", eci: 168.54, aeci: 177.37, l: "anthropic" },
+  { n: "GPT-6.1 Sol",         d: "2026-09-29", eci: 168.48, aeci: 174.19, aeciImp: true, l: "openai" },
+  { n: "Gemini 4 Argon",      d: "2026-09-30", eci: 166.48, aeci: 171.81, aeciImp: true, l: "google" },
+  { n: "Kimi K3.1 Pro",       d: "2026-10-23", eci: 161.37, aeci: 165.72, aeciImp: true, l: "moonshot" },
+  { n: "Fable 5.2",           d: "2026-11-09", eci: 173.44, aeci: 180.1, aeciImp: true, l: "anthropic" },
+  { n: "Mythos 5.2",          d: "2026-11-09", eci: 172.89, aeci: 179.44, eciImp: true, l: "anthropic" },
+  { n: "Model 7 (unreleased)", d: "2026-12-03", eci: 178.67, aeci: 186.32, eciImp: true, l: "anthropic" },
 ];
 // ── One record per model for tooltips, merging M_RAW (measured horizons),
 // PRED_RAW (predicted horizons) and IDX_RAW (indices). Every model gets TH,
@@ -256,7 +258,7 @@ const LBL = new Set([
   "Mythos Preview", "Mythos 5", "Fable 5", "GPT-5.6 Sol", "DeepSeek-R1",
   "GLM-5.2", "Kimi K3", "Opus 5", "Mythos 5.1", "Fable 5.1", "GPT-6 Astra",
   "Opus 5.5", "GPT-6.1 Sol", "Gemini 4 Argon", "Mythos 5.2", "Fable 5.2",
-  "Kimi K3.1 Pro",
+  "Kimi K3.1 Pro", "Model 7 (unreleased)",
 ]);
 
 // ── Permanent-label placement ──
@@ -1817,19 +1819,24 @@ function App() {
         {isScore
           ? <p style={{fontSize:12,color:"#666",marginTop:12,lineHeight:1.5,maxWidth:PROSE_W}}>
               Linear Y-axis: {yMode==="eci" ? "Epoch Capabilities Index (public ECI)" :
-              "Anthropic internal ECI (AECI, extracted from system-card charts)"}. Filled dots are
+              "Anthropic internal ECI (AECI; Dec 4 2026 scores from Anthropic Institute Working Paper 2026-04, no CIs published)"}. Filled dots are
               measured scores; dashed diamonds are imputed through the fitted ECI↔AECI line
               (AECI = {FITS.eciAeci.a.toFixed(2)} + {FITS.eciAeci.b.toFixed(3)}·ECI, within-variant
               Claude pairs). Trends are linear fits to the running-max frontier over measured
               scores only — imputed and estimated points are plotted but never set the frontier —
-              split at the same mid-2024 break as the time-horizon view. Data: Epoch AI Benchmarking Hub / abstatisticalconsulting.substack.com.
+              split at the same mid-2024 break as the time-horizon view. One deliberate exception:
+              "Model 7 (unreleased)" is an internal Anthropic model with no public release, shown by
+              the chart owner's choice and dated by its internal date + the 22.5-day average
+              Mythos-class release delay; it sets the AECI frontier (trend without it: see analysis/NOTES.md).
+              Data: Epoch AI Benchmarking Hub / abstatisticalconsulting.substack.com.
             </p>
           : <p style={{fontSize:12,color:"#666",marginTop:12,lineHeight:1.5,maxWidth:PROSE_W}}>
           Log-scale Y-axis (hours of human-expert work). 7-month trend anchored to pre-mid-2024 SOTA;
           {fitFast
             ? ` fast trend is a least-squares fit to mid-2024+ ${horizonTag} points (${recFit.dMo.toFixed(1)}-mo doubling).`
             : " fast trend fixed at 3.5-month doubling, anchored to mid-2024+ reasoning-era SOTA."}
-          {" "}Data: METR Horizon v1.1.
+          {" "}"Model 7 (unreleased)" is an unreleased internal model, included as a deliberate
+          exception (see the score views' note). Data: METR Horizon v1.1.
         </p>}
 
         <div style={{marginTop:28,padding:"18px 22px",background:"#1a1a2e",borderRadius:8,borderLeft:"3px solid #f0c050",maxWidth:PROSE_W}}>

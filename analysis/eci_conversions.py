@@ -5,7 +5,7 @@ Extends analysis/aeci_metr_conversion.py (which recreates Alexander Barry's
 AECI -> time-horizon fit) with Epoch's public Capabilities Index, giving three
 fitted relationships:
 
-    1. AECI -> ln(TH)   Claude models with an AECI and a METR result (n=7)
+    1. AECI -> ln(TH)   Claude models with an AECI and a METR result (n=8)
     2. ECI  -> ln(TH)   all models with a public ECI and a METR result (~20,
                         cross-lab: Claude / GPT / o-series / Gemini)
     3. ECI  -> AECI     Claude models with both indices (n=10)
@@ -18,15 +18,15 @@ Data sources:
       model keyed by Epoch's model name. Epoch's ECI DOES include METR Time
       Horizons as one of ~60 input benchmarks, so fit 2 is slightly circular;
       the measured effect is <2% on any prediction (see analysis/NOTES.md).
-    - AECI: analysis/data/aeci_systemcards.csv - one vintage only: the
-      "Anthropic ECI over time" chart in the Claude Fable 5.2 & Mythos 5.2
-      system card (Nov 9 2026; fit dated Nov 6), Table 2.3.5.3.A + Figure
-      2.3.5.3.B. Six points (Mythos Preview through Mythos 5.2) are quoted in
-      the card's table; the rest are digitized from the figure (see
-      analysis/NOTES.md). Anthropic rerun the ECI fit globally at each
-      release, so values drift between cards (Mythos 5.1: 161.98 in its own
-      card -> 168.12 in Opus 5.5's -> 172.62 here), which is why vintages are
-      never mixed. See the `source` column.
+    - AECI: analysis/data/aeci_systemcards.csv - one vintage only: Figure 1
+      of "Recursive Self-Improvement and the Pace of AI Progress" (Anthropic
+      Institute Working Paper 2026-04, Dec 10 2026; AECI scores as of Dec 4
+      2026). The figure is vector, so every value is read exactly from the
+      PDF's drawing coordinates (see analysis/NOTES.md). It publishes no CIs,
+      so the CI columns are blank. Anthropic rerun the ECI fit globally at
+      each release, so values drift between vintages (Mythos 5.1: 161.98 in
+      its own card -> 172.62 in the Fable 5.2 card -> 174.58 here), which is
+      why vintages are never mixed. See the `source` column.
 
 Usage:
     python analysis/eci_conversions.py               # print fits + tables
@@ -97,6 +97,11 @@ MODELS = {
     # (a row with no index and no METR run is skipped everywhere).
     "Claude Mythos 5.2":       (None,                                 None,                               "anthropic"),
     "Claude Fable 5.2":        (None,                                 "Claude Fable 5.2",                 "anthropic"),
+    # DELIBERATE EXCEPTION (owner's call, Dec 11 2026; see NOTES.md): the one
+    # unreleased internal model on the chart. Every other internal model in
+    # the same figure (Models 2 early, 2, 4, 5, 6) stays out. Its AECI is
+    # measured, so it routes through the AECI fit and sets the AECI frontier.
+    "Model 7 (unreleased)":    (None,                                 None,                               "anthropic"),
     "GPT-4":                   ("gpt_4",                              "GPT-4 (Mar 2023)",                 "openai"),
     "GPT-4 Turbo":             ("gpt_4_turbo_inspect",                "GPT-4 Turbo (Apr 2024)",           "openai"),
     "GPT-4o":                  ("gpt_4o_inspect",                     "GPT-4o (May 2024)",                "openai"),
@@ -175,6 +180,10 @@ PREDICTED_DATES = {
     # ~Oct 1, as it did for the earlier models).
     "Claude Mythos 5.2":     "2026-11-09",
     "Claude Fable 5.2":      "2026-11-09",
+    # Internal date Nov 10 2026 (the RSI paper's Figure 1) + the mean
+    # internal-to-public delay of the Mythos-class releases in that figure:
+    # Preview 6 d, Mythos 5 9 d, 5.1 26 d, 5.2 49 d -> 22.5 d, rounded up.
+    "Model 7 (unreleased)":  "2026-12-03",
     "GPT-5.5":               "2026-04-23",
     "GPT-5.6 Sol":           "2026-07-09",
     # Announced (and dated by Epoch) Sep 3; public/API release was Sep 4.
@@ -258,8 +267,10 @@ def lin_fit(x, y):
 
 
 def load_aeci(path=AECI_CSV):
-    """display name -> (AECI point estimate, ci_low, ci_high)."""
-    return {r["model"]: (float(r["aeci"]), float(r["aeci_ci_low"]), float(r["aeci_ci_high"]))
+    """display name -> (AECI point estimate, ci_low, ci_high). The CI is None
+    when the vintage publishes none (the chart then draws no whisker)."""
+    opt = lambda v: float(v) if v else None
+    return {r["model"]: (float(r["aeci"]), opt(r["aeci_ci_low"]), opt(r["aeci_ci_high"]))
             for r in csv.DictReader(open(path, encoding="utf-8"))}
 
 
@@ -534,7 +545,7 @@ def report(rows, fits, eci_all):
             print(f"{r['name']:24s} ECI  {r['eci']:6.2f} -> implied AECI {f['predict'](r['eci']):6.1f}")
     print("\nBarry's Jun 20 post predictions (Mythos 5: p50 61.3 h, p80 8.2 h) were"
           " made on the Fable 5 card's AECI vintage; the current file is the"
-          " Fable 5.2 vintage, so they no longer reproduce exactly (see NOTES.md).")
+          " Dec 4 2026 RSI-paper vintage, so they no longer reproduce exactly (see NOTES.md).")
 
 
 def convert(fits, eci=None, aeci=None, lab=None):
