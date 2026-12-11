@@ -48,6 +48,21 @@ exception really is necessary, add it deliberately, document the reasoning and
 its measured effect in `analysis/NOTES.md`, and make it visible in the UI rather
 than silent.
 
+**Two kinds of choice, two bars.** The strict bar above is for *fit-input
+exceptions*: anything that changes what the conversion regressions see (the
+AECI->TH, ECI->TH and ECI<->AECI fits that produce every predicted horizon) —
+excluding a point, adding a hand-made one, a per-model route or override. Those
+are what drive out-of-sample error. *Display-scope choices*, such as adding a
+model to the plot that enters none of those regressions, are a lighter call and
+are allowed on the owner's say-so. There are two conditions:
+- Label the model visibly in the UI.
+- Record its measured effect in NOTES.md, in particular on the frontier trend
+  lines, which are fits too and do move when a scope choice adds a new frontier
+  point.
+Example: the unreleased "Model 7" (Dec 2026) changes no conversion fit, and
+moves the AECI frontier trend 22.0 -> 22.8 pts/yr; it is labelled and
+documented.
+
 Worked example, for calibration: Opus 5 beat the previous AECI record, so the
 uniform running-max rule put it in the trend fit. A hold-out flag was added to
 keep it out, on the theory that a distilled model isn't an independent frontier
