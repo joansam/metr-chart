@@ -15,7 +15,9 @@ const LOCAL = {
 
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
-  const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+  // A US timezone, so date-only strings mis-shifted by local-time formatting
+  // ("2026-12-03" showing as Dec 2) fail here rather than only for viewers.
+  const page = await browser.newPage({ viewport: { width: 1100, height: 900 }, timezoneId: 'America/New_York' });
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
@@ -117,6 +119,8 @@ const LOCAL = {
   if (opus) {
     await page.mouse.move(opus.x, opus.y);
     await page.waitForTimeout(600);
+    if (!await page.evaluate(() => document.body.innerText.includes('Jan 23, 2026 (developed), Feb 5, 2026 (released)')))
+      failures.push('Opus 4.6 tooltip: developed/released date line missing or off by a day');
     await page.screenshot({ path: 'chart_tooltip_th.png' });
   }
 
@@ -126,6 +130,20 @@ const LOCAL = {
     await page.mouse.move(pos.x, pos.y);
     await page.waitForTimeout(600);
     await page.screenshot({ path: 'chart_tooltip.png' });
+    await page.mouse.move(60, 60);
+    await page.waitForTimeout(300);
+  }
+
+  // Model 7 has no release date: its tooltip must show both the internal
+  // ("developed") date and the predicted one, not a bare date.
+  const m7 = await dotOf('Model 7 (unreleased)');
+  if (!m7) failures.push('Model 7 dot missing in TH view');
+  else {
+    await page.mouse.move(m7.x, m7.y);
+    await page.waitForTimeout(600);
+    if (!await page.evaluate(() => document.body.innerText.includes('Nov 10, 2026 (developed), Dec 3, 2026 (predicted from Mythos releases)')))
+      failures.push('Model 7 tooltip: developed/predicted date line missing or off by a day');
+    await page.screenshot({ path: 'chart_tooltip_model7.png' });
     await page.mouse.move(60, 60);
     await page.waitForTimeout(300);
   }

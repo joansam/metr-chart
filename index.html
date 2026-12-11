@@ -223,6 +223,25 @@ const IDX_RAW = [
   { n: "Mythos 5.2",          d: "2026-11-09", eci: 172.89, aeci: 179.44, eciImp: true, l: "anthropic" },
   { n: "Model 7 (unreleased)", d: "2026-12-03", eci: 178.67, aeci: 186.32, eciImp: true, l: "anthropic" },
 ];
+// Internal ("developed") dates from the AECI vintage, for the tooltip.
+const DEV_DATES = {
+  "3 Opus":                { dev: "2024-02-28", rel: "released" },
+  "Claude 3.5 Sonnet":     { dev: "2024-06-15", rel: "released" },
+  "Claude 3.5S v2":        { dev: "2024-10-09", rel: "released" },
+  "Claude 3.7":            { dev: "2025-02-18", rel: "released" },
+  "Opus 4":                { dev: "2025-05-18", rel: "released" },
+  "Sonnet 4.5":            { dev: "2025-09-21", rel: "released" },
+  "Opus 4.5":              { dev: "2025-11-18", rel: "released" },
+  "Opus 4.6":              { dev: "2026-01-23", rel: "released" },
+  "Mythos Preview (Early)": { dev: "2026-02-24", rel: null },
+  "Mythos Preview":        { dev: "2026-04-01", rel: "released" },
+  "Mythos 5":              { dev: "2026-05-31", rel: "released" },
+  "Opus 5":                { dev: "2026-07-17", rel: "released" },
+  "Mythos 5.1":            { dev: "2026-08-06", rel: "released" },
+  "Opus 5.5":              { dev: "2026-09-08", rel: "released" },
+  "Mythos 5.2":            { dev: "2026-09-21", rel: "released" },
+  "Model 7 (unreleased)":  { dev: "2026-11-10", rel: "predicted from Mythos releases" },
+};
 // ── One record per model for tooltips, merging M_RAW (measured horizons),
 // PRED_RAW (predicted horizons) and IDX_RAW (indices). Every model gets TH,
 // ECI and AECI with a provenance tag; gaps fill by estimation through the
@@ -970,7 +989,7 @@ function FinanceChart({ isMobile, vpH }) {
           fontFamily:FONT,fontSize:13,color:"#ccc",lineHeight:1.7,pointerEvents:"none",zIndex:10,
           minWidth:170,opacity:tipState.opacity,transition:"opacity 1s"};
         if (r) {
-          const ds=new Date(r.d).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric"});
+          const ds=new Date(r.d).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
           return (<div style={box}>
             <div style={{fontWeight:700,color:COL[r.c],marginBottom:2}}>{FIN_NAME[r.c]}</div>
             <div>{ds}</div>
@@ -991,7 +1010,7 @@ function FinanceChart({ isMobile, vpH }) {
           <div>{series==="rev"?"Trend revenue":"Trend valuation"}: <b style={{color:"#eee"}}>{fmtUSD(l.v)}</b></div>
           {lf && lastPt[l.c] && l.ts >= lastPt[l.c].ts && (()=>{ const lp = lastPt[l.c];
             return (<div>Trend from last report{" "}
-              ({new Date(lp.d).toLocaleString("en-US",{month:"short",year:"numeric"})}, {fmtUSD(lp.v)}):{" "}
+              ({new Date(lp.d).toLocaleString("en-US",{month:"short",year:"numeric",timeZone:"UTC"})}, {fmtUSD(lp.v)}):{" "}
               <b style={{color:"#eee"}}>{fmtUSD(lp.v * Math.exp(lf.a * (l.ts - lp.ts) / YR_MS))}</b></div>);})()}
           {lf && <div style={{fontSize:11,color:"#8fa8c8"}}>
             {Math.exp(lf.a).toFixed(1)}×/yr OLS fit (n={lf.n}, R²={lf.r2.toFixed(2)})</div>}
@@ -1592,7 +1611,9 @@ function App() {
         {lastTip.current && (()=>{
           const {model:m,cx,cy}=lastTip.current;
           const d=new Date(m.d);
-          const ds=d.toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric"});
+          // date-only strings parse as UTC midnight; format in UTC too, or
+          // viewers west of UTC see the previous day
+          const ds=d.toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
           const containerW = chartRef.current ? chartRef.current.getBoundingClientRect().width : 900;
           const flipX=cx>containerW*0.6;
           return (<div style={{position:"absolute",left:flipX?Math.max(4,cx-180):cx+20,top:Math.max(10,cy-40),
@@ -1600,7 +1621,12 @@ function App() {
             fontFamily:FONT,fontSize:13,color:"#ccc",lineHeight:1.7,pointerEvents:"none",zIndex:10,
             minWidth:160,opacity:tipState.opacity,transition:"opacity 1s"}}>
             <div style={{fontWeight:700,color:COL[m.l],marginBottom:2}}>{m.n}</div>
-            <div>{ds}</div>
+            <div>{(() => { // "developed" date where the AECI vintage gives one (DEV_DATES)
+              const dv = DEV_DATES[m.n];
+              if (!dv) return ds;
+              const dd = new Date(dv.dev).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+              return dv.rel ? `${dd} (developed), ${ds} (${dv.rel})` : `${dd} (developed)`;
+            })()}</div>
             {(()=>{ // unified body: TH, ECI, AECI for every model, provenance tagged
               const r0 = INFO[m.n];
               if (!r0) return null;

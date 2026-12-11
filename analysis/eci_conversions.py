@@ -197,6 +197,14 @@ PREDICTED_DATES = {
 }
 HTML = os.path.join(HERE, "..", "index.html")
 
+# How the tooltip labels a model's plotted date when the AECI vintage also
+# gives an internal ("developed") date. Default "released"; None = the plotted
+# date IS the internal date (no public release to show).
+RELEASE_NOTE = {
+    "Model 7 (unreleased)":   "predicted from Mythos releases",
+    "Mythos Preview (Early)": None,
+}
+
 # analysis name -> index.html display name, where they differ (so score-mode
 # dots share labels/offsets with the time-horizon chart). Default is the
 # analysis name minus its "Claude " prefix.
@@ -272,6 +280,21 @@ def load_aeci(path=AECI_CSV):
     opt = lambda v: float(v) if v else None
     return {r["model"]: (float(r["aeci"]), opt(r["aeci_ci_low"]), opt(r["aeci_ci_high"]))
             for r in csv.DictReader(open(path, encoding="utf-8"))}
+
+
+def load_dev_dates(path=AECI_CSV):
+    """display name -> internal ("developed") date from the AECI vintage, where given."""
+    return {r["model"]: r["internal_date"]
+            for r in csv.DictReader(open(path, encoding="utf-8")) if r.get("internal_date")}
+
+
+def dev_rows():
+    """Chart name -> {dev, rel} for the tooltip's "(developed), (released)" line."""
+    out = {}
+    for name, d in load_dev_dates().items():
+        chart = CHART_NAMES.get(name, name.replace("Claude ", ""))
+        out[chart] = {"dev": d, "rel": RELEASE_NOTE.get(name, "released")}
+    return dict(sorted(out.items(), key=lambda kv: kv[1]["dev"]))
 
 
 def assemble(with_gpt35=False):
@@ -391,7 +414,7 @@ def idx_rows(rows, fits):
     return out
 
 
-def emit_js(preds, idx, fits):
+def emit_js(preds, idx, fits, dev):
     lines = ["// Conversion-fit constants (same fits as this script's report):",
              "// ln(TH_minutes) = a + b*score for the TH fits; AECI = a + b*ECI for eciAeci.",
              "const FITS = {"]
@@ -420,10 +443,16 @@ def emit_js(preds, idx, fits):
         lines.append(f'  {{ n: {chr(34) + r["n"] + chr(34) + ",":22} d: "{r["d"]}", '
                      f'eci: {r["eci"]}, aeci: {r["aeci"]}{flags}{ci}{th}, l: "{r["l"]}" }},')
     lines.append("];")
+    lines.append("// Internal (\"developed\") dates from the AECI vintage, for the tooltip.")
+    lines.append("const DEV_DATES = {")
+    for n, v in dev.items():
+        rel = "null" if v["rel"] is None else f'"{v["rel"]}"'
+        lines.append(f'  {chr(34) + n + chr(34) + ":":24} {{ dev: "{v["dev"]}", rel: {rel} }},')
+    lines.append("};")
     return "\n".join(lines)
 
 
-def check_html(preds, idx, fits):
+def check_html(preds, idx, fits, dev):
     html = open(HTML, encoding="utf-8").read()
     ok = True
 
@@ -485,7 +514,16 @@ def check_html(preds, idx, fits):
                  bool(m.group(6)), bool(m.group(7)),
                  float(m.group(8) or 0), float(m.group(9) or 0),
                  float(m.group(10) or 0), float(m.group(11) or 0)])
-    print("OK: index.html PRED_RAW+IDX_RAW match fits" if ok else "*** MISMATCH ***")
+    m = re.search(r"const DEV_DATES = \{(.*?)\n\};", html, re.S)
+    got = {} if not m else {
+        g[0]: {"dev": g[1], "rel": None if g[2] == "null" else g[2].strip('"')}
+        for g in re.findall(r'"([^"]+)":\s*\{ dev: "([\d-]+)", rel: (null|"[^"]*") \}', m.group(1))}
+    if got != dev:
+        for n in sorted(set(dev) | set(got)):
+            if dev.get(n) != got.get(n):
+                print(f"[DIFF] DEV_DATES {n}: {dev.get(n)} != {got.get(n)}")
+        ok = False
+    print("OK: index.html PRED_RAW+IDX_RAW+DEV_DATES match fits" if ok else "*** MISMATCH ***")
     return ok
 
 
@@ -591,9 +629,9 @@ def main():
         preds = predicted_rows(base_rows, base_fits)
         idx = idx_rows(assemble(with_gpt35=True)[0], base_fits)
         if args.emit_js:
-            print(emit_js(preds, idx, base_fits))
+            print(emit_js(preds, idx, base_fits, dev_rows()))
         if args.check_html:
-            sys.exit(0 if check_html(preds, idx, base_fits) else 1)
+            sys.exit(0 if check_html(preds, idx, base_fits, dev_rows()) else 1)
     elif args.eci is not None or args.aeci is not None:
         convert(fits, args.eci, args.aeci, args.lab)
     else:

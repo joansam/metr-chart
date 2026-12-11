@@ -534,6 +534,19 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
   (unreleased) in all three (predicted TH, imputed ECI 178.67, measured
   AECI). With "show tested models only" on, derived points are hidden
   and the anchor reverts to the newest measured point.
+- **Developed vs released dates (tooltips only)**: the RSI paper's Figure 1
+  dates each model at internal development, which `aeci_systemcards.csv`
+  keeps in `internal_date`. `eci_conversions.py` generates `DEV_DATES` in
+  `index.html` from that column, and the hover tooltip then reads
+  "<internal> (developed), <plotted date> (released)". Model 7 says
+  "(predicted from Mythos releases)" instead of "(released)"; Mythos Preview
+  (Early) was never released, so it shows the developed date only. Plotting
+  is unchanged: points and fits still use the public release date. Fable
+  models get no developed date, because the paper charts the Mythos
+  variants only. Date-only strings like "2026-02-05" parse as UTC midnight,
+  so all date-only tooltip formats pass `timeZone:"UTC"`. Without it, US
+  viewers saw the previous day (Model 7 showed "Dec 2" for Dec 3). The
+  render test runs in America/New_York to catch that bug.
 - **Finance-chart colors**: labs shared with the capability chart keep their
   color (same entity, same hue, both charts; the open-weights gold covers
   DeepSeek, Moonshot, MiniMax and Mistral). The non-gold hues — xAI #2fbcd3,

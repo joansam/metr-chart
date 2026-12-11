@@ -1,17 +1,17 @@
-model,aeci,aeci_ci_low,aeci_ci_high,source
-Claude 3 Opus,124.16,,,rsi_paper
-Claude 3.5 Sonnet,130.00,,,rsi_paper
-Claude 3.5 Sonnet (new),132.94,,,rsi_paper
-Claude 3.7 Sonnet,140.47,,,rsi_paper
-Claude Opus 4,143.49,,,rsi_paper
-Claude Sonnet 4.5,147.97,,,rsi_paper
-Claude Opus 4.5,151.75,,,rsi_paper
-Claude Opus 4.6,157.63,,,rsi_paper
-Mythos Preview (Early),163.97,,,rsi_paper
-Claude Mythos Preview,167.95,,,rsi_paper
-Claude Mythos 5,169.91,,,rsi_paper
-Claude Opus 5,170.73,,,rsi_paper
-Claude Mythos 5.1,174.58,,,rsi_paper
-Claude Opus 5.5,177.37,,,rsi_paper
-Claude Mythos 5.2,179.44,,,rsi_paper
-Model 7 (unreleased),186.32,,,rsi_paper
+model,aeci,aeci_ci_low,aeci_ci_high,internal_date,source
+Claude 3 Opus,124.16,,,2024-02-28,rsi_paper
+Claude 3.5 Sonnet,130.00,,,2024-06-15,rsi_paper
+Claude 3.5 Sonnet (new),132.94,,,2024-10-09,rsi_paper
+Claude 3.7 Sonnet,140.47,,,2025-02-18,rsi_paper
+Claude Opus 4,143.49,,,2025-05-18,rsi_paper
+Claude Sonnet 4.5,147.97,,,2025-09-21,rsi_paper
+Claude Opus 4.5,151.75,,,2025-11-18,rsi_paper
+Claude Opus 4.6,157.63,,,2026-01-23,rsi_paper
+Mythos Preview (Early),163.97,,,2026-02-24,rsi_paper
+Claude Mythos Preview,167.95,,,2026-04-01,rsi_paper
+Claude Mythos 5,169.91,,,2026-05-31,rsi_paper
+Claude Opus 5,170.73,,,2026-07-17,rsi_paper
+Claude Mythos 5.1,174.58,,,2026-08-06,rsi_paper
+Claude Opus 5.5,177.37,,,2026-09-08,rsi_paper
+Claude Mythos 5.2,179.44,,,2026-09-21,rsi_paper
+Model 7 (unreleased),186.32,,,2026-11-10,rsi_paper
