@@ -16,7 +16,7 @@ const LOCAL = {
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
   // A US timezone, so date-only strings mis-shifted by local-time formatting
-  // ("2026-12-03" showing as Dec 2) fail here rather than only for viewers.
+  // ("2026-12-03" showing as Dec 2, before the fix) fail here rather than only for viewers.
   const page = await browser.newPage({ viewport: { width: 1100, height: 900 }, timezoneId: 'America/New_York' });
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
@@ -141,7 +141,7 @@ const LOCAL = {
   else {
     await page.mouse.move(m7.x, m7.y);
     await page.waitForTimeout(600);
-    if (!await page.evaluate(() => document.body.innerText.includes('Nov 10, 2026 (developed), Dec 3, 2026 (predicted from Mythos releases)')))
+    if (!await page.evaluate(() => document.body.innerText.includes('Nov 10, 2026 (developed), Dec 25, 2026 (predicted, 45-day delay)')))
       failures.push('Model 7 tooltip: developed/predicted date line missing or off by a day');
     await page.screenshot({ path: 'chart_tooltip_model7.png' });
     await page.mouse.move(60, 60);
@@ -309,7 +309,7 @@ const LOCAL = {
   // "Trend from <last frontier point>" on the main chart's trend tooltips.
   // Re-enable derived points first: the anchor may be predicted/imputed (the
   // deliberate special case), so with everything shown TH and ECI both
-  // anchor on Model 7 (unreleased) — the newest point (Dec 3), with a
+  // anchor on Model 7 (unreleased) — the newest point (Dec 25), with a
   // predicted horizon and an imputed ECI (178.67, above Fable 5.2's 173.44).
   await page.getByText('Show tested models only').click();
   await page.waitForTimeout(600);

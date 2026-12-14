@@ -361,21 +361,24 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
     scope rule is "models with a public release or a METR run" (it is why
     the Fable 5.2 card's Internal Model was left out). Model 7 has neither;
     it is added anyway, alone — Models 2 early, 2, 4, 5 and 6 from the same
-    figure stay out. It is dated by its internal date (Nov 10) + the mean
-    internal->public delay of the Mythos-class releases in the figure
-    (Preview 6 d, Mythos 5 9 d, 5.1 26 d, 5.2 49 d = 22.5 d, rounded up) =
-    Dec 3 2026 — already past on the day it was added, with no release. Its
+    figure stay out. It is dated by its internal date (Nov 10) + a 45-day
+    release delay = Dec 25 2026 (owner's choice, Dec 14). It was first dated
+    Dec 3, using the mean internal->public delay of the Mythos-class releases
+    in the figure (Preview 6 d, Mythos 5 9 d, 5.1 26 d, 5.2 49 d = 22.5 d,
+    rounded up), but that date passed with no release; 45 d sits just under
+    the latest Mythos delay (49 d). The tooltip says "predicted, 45-day
+    delay". Its
     AECI is measured, so it routes through the AECI fit: **607 h p50 / 90 h
     p80**. Measured effect: no conversion fit changes (no METR run, no public
-    ECI); the AECI frontier trend goes 22.04 -> 22.84 pts/yr (n=14 -> 15,
-    +3.6%); it becomes the AECI frontier record and the anchored-trend point
+    ECI); the AECI frontier trend goes 22.04 -> 22.72 pts/yr (n=14 -> 15,
+    +3.1%; it was 22.84 at the Dec 3 date); it becomes the AECI frontier record and the anchored-trend point
     in all three views (its ECI, 178.67, is imputed). For comparison, the
-    uniform alternative of adding all six internal models (same delay rule)
-    gives 23.8/yr and takes Mythos 5.2 off the AECI frontier. Visible in the
+    uniform alternative of adding all six internal models (with the 22.5-day
+    delay rule) gives 23.8/yr and takes Mythos 5.2 off the AECI frontier. Visible in the
     UI via the name "Model 7 (unreleased)" and a sentence in both views'
     footnotes. To undo: drop its row from `aeci_systemcards.csv` and its
     MODELS/PREDICTED_DATES entries; nothing else refers to it.
-  - *Frontier trends:* AECI 20.6 -> 22.84 pts/yr (22.04 without Model 7);
+  - *Frontier trends:* AECI 20.6 -> 22.72 pts/yr (22.04 without Model 7);
     the paper's own fit, which includes the internal models, is 15.3/yr
     breaking to 32.3/yr at Oct 2025. ECI unchanged at 16.6.
 - **METR inside the ECI (checked Oct 4 2026): measured, small, left alone.**
@@ -539,13 +542,13 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
   keeps in `internal_date`. `eci_conversions.py` generates `DEV_DATES` in
   `index.html` from that column, and the hover tooltip then reads
   "<internal> (developed), <plotted date> (released)". Model 7 says
-  "(predicted from Mythos releases)" instead of "(released)"; Mythos Preview
+  "(predicted, 45-day delay)" instead of "(released)"; Mythos Preview
   (Early) was never released, so it shows the developed date only. Plotting
   is unchanged: points and fits still use the public release date. Fable
   models get no developed date, because the paper charts the Mythos
   variants only. Date-only strings like "2026-02-05" parse as UTC midnight,
   so all date-only tooltip formats pass `timeZone:"UTC"`. Without it, US
-  viewers saw the previous day (Model 7 showed "Dec 2" for Dec 3). The
+  viewers saw the previous day (Model 7, then dated Dec 3, showed "Dec 2"). The
   render test runs in America/New_York to catch that bug.
 - **Finance-chart colors**: labs shared with the capability chart keep their
   color (same entity, same hue, both charts; the open-weights gold covers

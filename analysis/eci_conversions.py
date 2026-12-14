@@ -180,10 +180,11 @@ PREDICTED_DATES = {
     # ~Oct 1, as it did for the earlier models).
     "Claude Mythos 5.2":     "2026-11-09",
     "Claude Fable 5.2":      "2026-11-09",
-    # Internal date Nov 10 2026 (the RSI paper's Figure 1) + the mean
-    # internal-to-public delay of the Mythos-class releases in that figure:
-    # Preview 6 d, Mythos 5 9 d, 5.1 26 d, 5.2 49 d -> 22.5 d, rounded up.
-    "Model 7 (unreleased)":  "2026-12-03",
+    # Internal date Nov 10 2026 (the RSI paper's Figure 1) + a 45-day
+    # release delay (owner's choice, Dec 14). For reference, the Mythos-class
+    # delays in that figure: Preview 6 d, Mythos 5 9 d, 5.1 26 d, 5.2 49 d
+    # (mean 22.5 d, which gave the earlier Dec 3 date).
+    "Model 7 (unreleased)":  "2026-12-25",
     "GPT-5.5":               "2026-04-23",
     "GPT-5.6 Sol":           "2026-07-09",
     # Announced (and dated by Epoch) Sep 3; public/API release was Sep 4.
@@ -201,7 +202,7 @@ HTML = os.path.join(HERE, "..", "index.html")
 # gives an internal ("developed") date. Default "released"; None = the plotted
 # date IS the internal date (no public release to show).
 RELEASE_NOTE = {
-    "Model 7 (unreleased)":   "predicted from Mythos releases",
+    "Model 7 (unreleased)":   "predicted, 45-day delay",
     "Mythos Preview (Early)": None,
 }
 

@@ -113,7 +113,7 @@ const PRED_RAW = [
   { n: "Kimi K3.1 Pro",   d: "2026-10-23", basis: "ECI 161.37 (pooled ECI fit; no moonshot METR data)", p: 967.138860, p80: 173.827880, l: "moonshot" },
   { n: "Fable 5.2",       d: "2026-11-09", basis: "ECI 173.44 (implied AECI 180.1)", p: 15013.682629, p80: 2238.627647, l: "anthropic" },
   { n: "Mythos 5.2",      d: "2026-11-09", basis: "AECI 179.44", p: 13673.580095, p80: 2040.522504, l: "anthropic" },
-  { n: "Model 7 (unreleased)", d: "2026-12-03", basis: "AECI 186.32", p: 36408.160060, p80: 5385.670043, l: "anthropic" },
+  { n: "Model 7 (unreleased)", d: "2026-12-25", basis: "AECI 186.32", p: 36408.160060, p80: 5385.670043, l: "anthropic" },
 ];
 // Hover copy for the prediction-basis buttons. Stats quoted here come from
 // analysis/eci_conversions.py's report and move only when the fits are
@@ -221,7 +221,7 @@ const IDX_RAW = [
   { n: "Kimi K3.1 Pro",       d: "2026-10-23", eci: 161.37, aeci: 165.72, aeciImp: true, l: "moonshot" },
   { n: "Fable 5.2",           d: "2026-11-09", eci: 173.44, aeci: 180.1, aeciImp: true, l: "anthropic" },
   { n: "Mythos 5.2",          d: "2026-11-09", eci: 172.89, aeci: 179.44, eciImp: true, l: "anthropic" },
-  { n: "Model 7 (unreleased)", d: "2026-12-03", eci: 178.67, aeci: 186.32, eciImp: true, l: "anthropic" },
+  { n: "Model 7 (unreleased)", d: "2026-12-25", eci: 178.67, aeci: 186.32, eciImp: true, l: "anthropic" },
 ];
 // Internal ("developed") dates from the AECI vintage, for the tooltip.
 const DEV_DATES = {
@@ -240,7 +240,7 @@ const DEV_DATES = {
   "Mythos 5.1":            { dev: "2026-08-06", rel: "released" },
   "Opus 5.5":              { dev: "2026-09-08", rel: "released" },
   "Mythos 5.2":            { dev: "2026-09-21", rel: "released" },
-  "Model 7 (unreleased)":  { dev: "2026-11-10", rel: "predicted from Mythos releases" },
+  "Model 7 (unreleased)":  { dev: "2026-11-10", rel: "predicted, 45-day delay" },
 };
 // ── One record per model for tooltips, merging M_RAW (measured horizons),
 // PRED_RAW (predicted horizons) and IDX_RAW (indices). Every model gets TH,
@@ -1852,8 +1852,8 @@ function App() {
               scores only — imputed and estimated points are plotted but never set the frontier —
               split at the same mid-2024 break as the time-horizon view. One deliberate exception:
               "Model 7 (unreleased)" is an internal Anthropic model with no public release, shown by
-              the chart owner's choice and dated by its internal date + the 22.5-day average
-              Mythos-class release delay; it sets the AECI frontier (trend without it: see analysis/NOTES.md).
+              the chart owner's choice and dated by its internal date (Nov 10) + an assumed
+              45-day release delay; it sets the AECI frontier (trend without it: see analysis/NOTES.md).
               Data: Epoch AI Benchmarking Hub / abstatisticalconsulting.substack.com.
             </p>
           : <p style={{fontSize:12,color:"#666",marginTop:12,lineHeight:1.5,maxWidth:PROSE_W}}>
