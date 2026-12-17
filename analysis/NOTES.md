@@ -55,7 +55,27 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
   agree on the models they share, and the Sep 1 2026 card broke that (Mythos 5
   161.29 -> 159.46, Opus 5 162.1 -> 160.73, both well inside their CIs but a
   full ~1.5 points), so the whole file was replaced rather than appended to.
-  - `rsi_paper` (current) — Figure 1 ("The AECI Frontier") of *Recursive
+  - **Superseded vintages are archived** in `data/aeci_vintages/` (one
+    verbatim CSV per vintage, date-prefixed; see its README). On every swap,
+    move the old file there first. The seven vintages since May 2026 were
+    recovered from git history on Dec 17 2026.
+  - **Converting from older AECI vintages (Dec 17 2026, owner's call).** A
+    Claude model in `MODELS` that is missing from the current vintage takes
+    its score from the newest archived vintage that has it, converted by
+    `current = a + b*old`, an OLS line over every model in both vintages
+    (`converted_aeci()`). One rule, no per-model choices. Why: it predicts a
+    held-out model's new score far better than the ECI-implied route. Hiding
+    each of the 7 Claude models with a measured ECI and both vintages (RSI
+    paper -> risk update) and predicting it from the rest gave RMSE **0.30
+    pts** for the conversion vs **3.6 pts** for ECI->AECI. Rules around it:
+    converted scores **enter no fit** (not ECI<->AECI, not the AECI frontier;
+    they are drawn as dashed diamonds like imputed ones), they carry no CI,
+    and they are tagged "converted from older AECI" in the tooltip. They keep
+    the internal date from their source vintage. Uncertainty ~±0.4 pts
+    (residual sd of the line), about ±6% on horizon. Fable models are not
+    affected (no archived vintage has a "Fable" row), so they stay on the
+    implied-AECI route.
+  - `rsi_paper` (superseded Dec 17 2026 by `aird_dec2026`) — Figure 1 ("The AECI Frontier") of *Recursive
     Self-Improvement and the Pace of AI Progress*, Anthropic Institute
     Working Paper 2026-04 (Dec 10 2026), "AECI scores as of 4 December 2026,
     the data behind Kaplan (2026)". Not a system card, but it is Anthropic's
@@ -465,15 +485,22 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
     version"). Excluded internal models: Model 2 early 171.30 (Jul 10),
     Model 2 175.15 (Aug 7), Model 4 181.16 (Sep 26), Model 5 179.35 (Oct 21,
     hollow), Model 6 182.86 (Nov 6).
-  - *Opus 4.7/4.8 drop out again.* They are not in this figure, and the
-    one-vintage rule doesn't mix in the Dec 4 values added earlier the same
-    day. Measured cost: they return to the implied-AECI route, 16.7 -> 17.3
-    h and 26.8 -> 26.0 h, and ECI<->AECI goes n 12 -> 10.
+  - *Opus 4.7/4.8 are not in this figure.* The one-vintage rule doesn't
+    mix in the Dec 4 values, so ECI<->AECI goes n 12 -> 10. Their scores
+    are now converted from the RSI-paper vintage (rule above; line
+    current = 0.15 + 0.9969*old, n=16): Opus 4.7 161.1 -> 160.74, Opus 4.8
+    164.4 -> 164.03. Horizons: Opus 4.7 16.7 -> 17.0 h, Opus 4.8 26.8 ->
+    27.3 h (p80 2.6 / 4.2 h). The ECI-implied route would have given 17.3 /
+    26.0 h.
   - *Fits.* AECI->TH (n=8): 4.87 -> 4.81 pts per doubling, R² 0.988 ->
     0.987. ECI<->AECI: -29.16 + 1.2110*ECI (n=12) -> -27.62 + 1.1983*ECI
     (n=10, R² 0.986). ECI-side fits are unchanged.
-  - *Predictions (p50).* Model 7 607 -> 754 h (+24%: its AECI rose while
-    the fit barely moved). Mythos 5.2 228 -> 232 h, Opus 5.5 170 -> 173 h,
+  - *Predictions (p50).* Model 7 607 -> 754 h (+24%), two ~11% effects
+    stacking. (1) Its AECI rose 0.74 while every other 2026 model fell
+    0.3–0.85; it is the largest residual (+1.17) on the old->new line. (2) The
+    AECI->TH slope steepened 0.1423 -> 0.1441, which raises predictions more
+    the further out they sit: +3% at AECI 140, +8.5% at 170, +12% at 187.
+    For other models (1) is negative and the two roughly cancel. Mythos 5.2 228 -> 232 h, Opus 5.5 170 -> 173 h,
     Opus 5 66 -> 68 h, Mythos 5.1 114 -> 111 h, Mythos Preview 44 -> 43 h.
     Fable models move <1% (the implied-AECI line shifted with the vintage).
   - *Frontier trends.* AECI 22.72 -> 22.67 pts/yr (n=15). Without Model 7

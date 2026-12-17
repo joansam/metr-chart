@@ -148,6 +148,23 @@ const LOCAL = {
     await page.waitForTimeout(300);
   }
 
+  // Opus 4.8 is missing from the current AECI vintage: its score is converted
+  // from the older one, and the tooltip must say so (score line and route).
+  const o48 = await dotOf('Opus 4.8');
+  if (!o48) failures.push('Opus 4.8 dot missing in TH view');
+  else {
+    await page.mouse.move(o48.x, o48.y);
+    await page.waitForTimeout(600);
+    const txt = await page.evaluate(() => document.body.innerText);
+    if (!txt.includes('AECI: 164.03 (converted from older AECI)'))
+      failures.push('Opus 4.8 tooltip: converted-AECI tag missing');
+    if (!txt.includes('via AECI 164.03 (converted from older AECI 164.4)'))
+      failures.push('Opus 4.8 tooltip: conversion route missing');
+    await page.screenshot({ path: 'chart_tooltip_opus48.png' });
+    await page.mouse.move(60, 60);
+    await page.waitForTimeout(300);
+  }
+
   // switch prediction basis to pooled ECI and re-hover Mythos 5
   await page.getByRole('button', { name: 'ECI pooled' }).click();
   await page.waitForTimeout(600);

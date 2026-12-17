@@ -28,6 +28,10 @@ Data sources:
       between vintages (Mythos 5.1: 161.98 in its own card -> 172.62 in the
       Fable 5.2 card -> 174.58 in the RSI paper -> 173.79 here), which is
       why vintages are never mixed. See the `source` column.
+      Superseded vintages live in analysis/data/aeci_vintages/. A Claude
+      model missing from the current vintage takes its newest archived score,
+      converted to the current scale (converted_aeci()); converted scores are
+      flagged in the chart and enter no fit.
 
 Usage:
     python analysis/eci_conversions.py               # print fits + tables
@@ -57,6 +61,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 METR_YAML = os.path.join(HERE, "..", "benchmark_results_1_1 (5).yaml")
 ECI_CSV = os.path.join(HERE, "data", "eci_scores.csv")
 AECI_CSV = os.path.join(HERE, "data", "aeci_systemcards.csv")
+AECI_ARCHIVE = os.path.join(HERE, "data", "aeci_vintages")
 
 # display name (must match the AECI csv) -> (metr_yaml_key, Epoch ECI model name, lab)
 # None means the model lacks that value.
@@ -305,10 +310,50 @@ def load_dev_dates(path=AECI_CSV):
             for r in csv.DictReader(open(path, encoding="utf-8")) if r.get("internal_date")}
 
 
-def dev_rows():
-    """Chart name -> {dev, rel} for the tooltip's "(developed), (released)" line."""
+def archived_vintages(path=AECI_ARCHIVE):
+    """[(file stem, {model: aeci}, {model: internal_date})], oldest first."""
+    out = []
+    for fn in sorted(f for f in os.listdir(path) if f.endswith(".csv")):
+        rows = list(csv.DictReader(open(os.path.join(path, fn), encoding="utf-8")))
+        out.append((fn[:-4], {r["model"]: float(r["aeci"]) for r in rows},
+                    {r["model"]: r["internal_date"] for r in rows if r.get("internal_date")}))
+    return out
+
+
+def converted_aeci(current=None, names=None):
+    """One rule for Claude models missing from the current AECI vintage: take
+    the newest archived vintage that has the model, fit current = a + b*old by
+    OLS over every model in both, and apply it. Returns
+    {model: {aeci, old, vintage, a, b, n, dev}}. Display/prediction only -
+    converted scores enter no fit (see NOTES.md)."""
+    current = current if current is not None else {k: v[0] for k, v in load_aeci().items()}
+    names = names if names is not None else [n for n, v in MODELS.items() if v[2] == "anthropic"]
+    vintages = archived_vintages()
     out = {}
-    for name, d in load_dev_dates().items():
+    for name in names:
+        if name in current:
+            continue
+        for stem, old, dev in reversed(vintages):
+            if name not in old:
+                continue
+            shared = [m for m in old if m in current]
+            b, a = np.polyfit([old[m] for m in shared], [current[m] for m in shared], 1)
+            out[name] = {"aeci": round(a + b * old[name], 2), "old": old[name],
+                         "vintage": stem, "a": a, "b": b, "n": len(shared),
+                         "dev": dev.get(name)}
+            break
+    return out
+
+
+def dev_rows():
+    """Chart name -> {dev, rel} for the tooltip's "(developed), (released)" line.
+    Converted models keep the internal date from the vintage their score came from."""
+    out = {}
+    dates = load_dev_dates()
+    for name, c in converted_aeci().items():
+        if c["dev"]:
+            dates[name] = c["dev"]
+    for name, d in dates.items():
         chart = CHART_NAMES.get(name, name.replace("Claude ", ""))
         out[chart] = {"dev": d, "rel": RELEASE_NOTE.get(name, "released")}
     return dict(sorted(out.items(), key=lambda kv: kv[1]["dev"]))
@@ -316,6 +361,7 @@ def dev_rows():
 
 def assemble(with_gpt35=False):
     metr, eci, aeci = load_metr(), load_eci(), load_aeci()
+    conv = converted_aeci({k: v[0] for k, v in aeci.items()})
     rows = []
     for name, (mkey, ekey, lab) in MODELS.items():
         p50, p80, date = metr.get(mkey, (None, None, None)) if mkey else (None,) * 3
@@ -324,7 +370,8 @@ def assemble(with_gpt35=False):
                      "date": date or PREDICTED_DATES.get(name),
                      "eci": eci.get(ekey) if ekey else None,
                      "aeci": a[0] if a else None,
-                     "aeciLo": a[1] if a else None, "aeciHi": a[2] if a else None})
+                     "aeciLo": a[1] if a else None, "aeciHi": a[2] if a else None,
+                     "aeciConv": conv.get(name)})
     if with_gpt35:
         p50, p80, date = metr[GPT35["metr_key"]]
         rows.insert(0, {"name": GPT35["name"], "p50": p50, "p80": p80,
@@ -374,6 +421,12 @@ def predicted_rows(rows, fits):
             aeci, basis = r["aeci"], f"AECI {r['aeci']}"
             p50 = fits["aeci_p50"]["predict"](aeci)
             p80 = fits["aeci_p80"]["predict"](aeci)
+        elif r.get("aeciConv"):
+            c = r["aeciConv"]
+            aeci = c["aeci"]
+            basis = f"AECI {aeci} (converted from older AECI {c['old']})"
+            p50 = fits["aeci_p50"]["predict"](aeci)
+            p80 = fits["aeci_p80"]["predict"](aeci)
         elif r["eci"] is not None:
             aeci = fits["eci_aeci"]["predict"](r["eci"])
             basis = f"ECI {r['eci']} (implied AECI {aeci:.1f})"
@@ -399,7 +452,11 @@ def idx_rows(rows, fits):
         if r["date"] is None:
             continue
         eci, aeci = r["eci"], r["aeci"]
-        eci_imp = aeci_imp = est = False
+        eci_imp = aeci_imp = est = conv = False
+        if aeci is None and r.get("aeciConv"):
+            # Converted from an older vintage: drawn and tagged like a derived
+            # score (never sets the frontier), labelled as a conversion.
+            aeci, aeci_imp, conv = r["aeciConv"]["aeci"], True, True
         if eci is None and aeci is None:
             if r["p50"] is None:
                 continue
@@ -423,7 +480,7 @@ def idx_rows(rows, fits):
         out.append({"n": name, "d": IDX_DATE_OVERRIDES.get(name, r["date"]),
                     "eci": eci, "aeci": aeci,
                     "eciImp": eci_imp, "aeciImp": aeci_imp,
-                    "eciEst": est, "aeciEst": est,
+                    "eciEst": est, "aeciEst": est, "aeciConv": conv,
                     "aeciLo": None if (aeci_imp or est) else r["aeciLo"],
                     "aeciHi": None if (aeci_imp or est) else r["aeciHi"],
                     "p50": r["p50"], "p80": r["p80"], "l": r["lab"]})
@@ -453,7 +510,7 @@ def emit_js(preds, idx, fits, dev):
     lines.append("];")
     lines.append("const IDX_RAW = [")
     for r in idx:
-        flags = "".join(f", {k}: true" for k in ("eciImp", "aeciImp", "eciEst", "aeciEst") if r[k])
+        flags = "".join(f", {k}: true" for k in ("eciImp", "aeciImp", "eciEst", "aeciEst", "aeciConv") if r[k])
         ci = (f', aeciLo: {r["aeciLo"]}, aeciHi: {r["aeciHi"]}'
               if r["aeciLo"] is not None else "")
         th = (f', p50: {r["p50"]}, p80: {r["p80"]}' if r["p50"] is not None else "")
@@ -515,7 +572,7 @@ def check_html(preds, idx, fits, dev):
         m = re.search(r'n:\s*"' + re.escape(r["n"]) + r'",\s*d:\s*"([\d-]+)",\s*'
                       r'eci:\s*([\d.]+),\s*aeci:\s*([\d.]+)'
                       r'(,\s*eciImp:\s*true)?(,\s*aeciImp:\s*true)?'
-                      r'(,\s*eciEst:\s*true)?(,\s*aeciEst:\s*true)?'
+                      r'(,\s*eciEst:\s*true)?(,\s*aeciEst:\s*true)?(,\s*aeciConv:\s*true)?'
                       r'(?:,\s*aeciLo:\s*([\d.]+),\s*aeciHi:\s*([\d.]+))?'
                       r'(?:,\s*p50:\s*([\d.]+),\s*p80:\s*([\d.]+))?', html)
         if not m:
@@ -523,14 +580,14 @@ def check_html(preds, idx, fits, dev):
             ok = False
             continue
         compare(r["n"], [r["d"], r["eci"], r["aeci"], r["eciImp"], r["aeciImp"],
-                         r["eciEst"], r["aeciEst"],
+                         r["eciEst"], r["aeciEst"], r["aeciConv"],
                          r["aeciLo"] or 0.0, r["aeciHi"] or 0.0,
                          r["p50"] or 0.0, r["p80"] or 0.0],
                 [m.group(1), float(m.group(2)), float(m.group(3)),
                  bool(m.group(4)), bool(m.group(5)),
-                 bool(m.group(6)), bool(m.group(7)),
-                 float(m.group(8) or 0), float(m.group(9) or 0),
-                 float(m.group(10) or 0), float(m.group(11) or 0)])
+                 bool(m.group(6)), bool(m.group(7)), bool(m.group(8)),
+                 float(m.group(9) or 0), float(m.group(10) or 0),
+                 float(m.group(11) or 0), float(m.group(12) or 0)])
     m = re.search(r"const DEV_DATES = \{(.*?)\n\};", html, re.S)
     got = {} if not m else {
         g[0]: {"dev": g[1], "rel": None if g[2] == "null" else g[2].strip('"')}
@@ -598,6 +655,12 @@ def report(rows, fits, eci_all):
             print(f"{r['name']:24s} AECI {r['aeci']:6.1f} -> implied public ECI {f['invert'](r['aeci']):6.2f}")
         else:
             print(f"{r['name']:24s} ECI  {r['eci']:6.2f} -> implied AECI {f['predict'](r['eci']):6.1f}")
+    print("\n=== Converted from older AECI vintages (display/prediction only) ===")
+    for r in rows:
+        c = r.get("aeciConv")
+        if c:
+            print(f"{r['name']:24s} AECI {c['old']} ({c['vintage']}) -> {c['aeci']:.2f}   "
+                  f"[current = {c['a']:+.2f} + {c['b']:.4f}*old, n={c['n']}]")
     print("\nBarry's Jun 20 post predictions (Mythos 5: p50 61.3 h, p80 8.2 h) were"
           " made on the Fable 5 card's AECI vintage; the current file is the"
           " Dec 2026 risk-update vintage, so they no longer reproduce exactly (see NOTES.md).")

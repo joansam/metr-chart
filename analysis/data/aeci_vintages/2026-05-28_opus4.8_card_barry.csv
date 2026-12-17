@@ -1,0 +1,12 @@
+model,aeci,aeci_ci_low,aeci_ci_high,source
+Claude 3 Opus,126.0,,,barry_opus48_post
+Claude 3.5 Sonnet,130.0,,,barry_opus48_post
+Claude 3.5 Sonnet (new),132.9,,,barry_opus48_post
+Claude 3.7 Sonnet,139.4,,,barry_opus48_post
+Claude Opus 4,141.8,,,barry_opus48_post
+Claude Sonnet 4.5,145.5,,,barry_opus48_post
+Claude Opus 4.5,149.1,,,barry_opus48_post
+Claude Opus 4.6,152.3,,,barry_opus48_post
+Claude Opus 4.7,154.1,,,barry_opus48_post
+Claude Opus 4.8,155.5,,,barry_opus48_post
+Claude Mythos Preview,158.3,,,barry_opus48_post

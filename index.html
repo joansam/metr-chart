@@ -95,9 +95,9 @@ const PRED_RAW = [
   { n: "DeepSeek-R1",     d: "2025-01-20", basis: "ECI 138.63 (pooled ECI fit; no deepseek METR data)", p: 36.171803, p80: 6.809532, l: "deepseek" },
   { n: "Sonnet 4.5",      d: "2025-09-29", basis: "AECI 147.26", p: 146.204762, p80: 22.741648, l: "anthropic" },
   { n: "Mythos Preview",  d: "2026-04-07", basis: "AECI 167.1", p: 2549.195844, p80: 387.696000, l: "anthropic" },
-  { n: "Opus 4.7",        d: "2026-04-16", basis: "ECI 157.28 (implied AECI 160.9)", p: 1036.500024, p80: 158.757400, l: "anthropic" },
+  { n: "Opus 4.7",        d: "2026-04-16", basis: "AECI 160.74 (converted from older AECI 161.1)", p: 1019.626348, p80: 156.193092, l: "anthropic" },
   { n: "GPT-5.5",         d: "2026-04-23", basis: "ECI 159.94 (openai lab-adjusted ECI fit)", p: 755.062455, p80: 137.449894, l: "openai" },
-  { n: "Opus 4.8",        d: "2026-05-28", basis: "ECI 159.64 (implied AECI 163.7)", p: 1557.848850, p80: 237.846644, l: "anthropic" },
+  { n: "Opus 4.8",        d: "2026-05-28", basis: "AECI 164.03 (converted from older AECI 164.4)", p: 1637.966891, p80: 249.980069, l: "anthropic" },
   { n: "Fable 5",         d: "2026-06-09", basis: "ECI 163.68 (implied AECI 168.5)", p: 3129.320164, p80: 475.157036, l: "anthropic" },
   { n: "Mythos 5",        d: "2026-06-09", basis: "AECI 169.37", p: 3535.437405, p80: 536.306635, l: "anthropic" },
   { n: "GLM-5.2",         d: "2026-06-16", basis: "ECI 153.1 (pooled ECI fit; no zai METR data)", p: 295.688646, p80: 54.066540, l: "zai" },
@@ -130,8 +130,10 @@ const BASIS_DOC = {
     + "through the lab-adjusted ECI fit. Labs with no METR result at all "
     + "(DeepSeek, Z.ai, Moonshot) have no intercept to use, so they fall back to "
     + "the pooled ECI fit. Anthropic models with a public ECI but no AECI in the "
-    + "current AECI vintage (Fable 5, Fable 5.1, Fable 5.2, Opus 4.7, Opus 4.8) have their ECI "
-    + "converted to an implied AECI first. Each "
+    + "current AECI vintage have their ECI converted to an implied AECI first "
+    + "(Fable 5, Fable 5.1, Fable 5.2), unless an older AECI vintage scored them, "
+    + "in which case that score is converted to the current scale (Opus 4.7, "
+    + "Opus 4.8). Each "
     + "model's tooltip names the route it actually took."],
   aeci: ["AECI — Anthropic's internal index",
     "Puts every model through the AECI fit: ln(horizon) regressed on AECI over "
@@ -207,9 +209,9 @@ const IDX_RAW = [
   { n: "Mythos Preview (Early)", d: "2026-02-24", eci: 159.56, aeci: 163.59, eciImp: true, aeciLo: 159.28, aeciHi: 174.8, p50: 1044.780145, p80: 185.911829, l: "anthropic" },
   { n: "GPT-5.4",             d: "2026-03-05", eci: 157.71, aeci: 161.37, aeciImp: true, p50: 341.735276, p80: 53.877851, l: "openai" },
   { n: "Mythos Preview",      d: "2026-04-07", eci: 162.49, aeci: 167.1, eciImp: true, aeciLo: 163.07, aeciHi: 177.37, l: "anthropic" },
-  { n: "Opus 4.7",            d: "2026-04-16", eci: 157.28, aeci: 160.85, aeciImp: true, l: "anthropic" },
+  { n: "Opus 4.7",            d: "2026-04-16", eci: 157.28, aeci: 160.74, aeciImp: true, aeciConv: true, l: "anthropic" },
   { n: "GPT-5.5",             d: "2026-04-23", eci: 159.94, aeci: 164.04, aeciImp: true, l: "openai" },
-  { n: "Opus 4.8",            d: "2026-05-28", eci: 159.64, aeci: 163.68, aeciImp: true, l: "anthropic" },
+  { n: "Opus 4.8",            d: "2026-05-28", eci: 159.64, aeci: 164.03, aeciImp: true, aeciConv: true, l: "anthropic" },
   { n: "Fable 5",             d: "2026-06-09", eci: 163.68, aeci: 168.52, aeciImp: true, l: "anthropic" },
   { n: "Mythos 5",            d: "2026-06-09", eci: 164.39, aeci: 169.37, eciImp: true, aeciLo: 164.84, aeciHi: 180.48, l: "anthropic" },
   { n: "GLM-5.2",             d: "2026-06-16", eci: 153.1, aeci: 155.84, aeciImp: true, l: "zai" },
@@ -243,6 +245,8 @@ const DEV_DATES = {
   "Opus 4.6":              { dev: "2026-01-25", rel: "released" },
   "Mythos Preview (Early)": { dev: "2026-02-24", rel: null },
   "Mythos Preview":        { dev: "2026-04-01", rel: "released" },
+  "Opus 4.7":              { dev: "2026-04-10", rel: "released" },
+  "Opus 4.8":              { dev: "2026-05-18", rel: "released" },
   "Mythos 5":              { dev: "2026-06-02", rel: "released" },
   "Opus 5":                { dev: "2026-07-18", rel: "released" },
   "Mythos 5.1":            { dev: "2026-08-16", rel: "released" },
@@ -262,7 +266,7 @@ const INFO = (() => {
     Object.assign(get(m.n), { p50: m.p, p80: m.p80, thSrc: "predicted" });
   for (const m of IDX_RAW) Object.assign(get(m.n), {
     eci: m.eci, eciSrc: m.eciImp ? "imputed" : m.eciEst ? "est. from TH" : "measured",
-    aeci: m.aeci, aeciSrc: m.aeciImp ? "imputed" : m.aeciEst ? "est. from TH" : "measured",
+    aeci: m.aeci, aeciSrc: m.aeciConv ? "converted from older AECI" : m.aeciImp ? "imputed" : m.aeciEst ? "est. from TH" : "measured",
     aeciLo: m.aeciLo, aeciHi: m.aeciHi,
   });
   for (const r of Object.values(out)) {
@@ -1747,7 +1751,7 @@ function App() {
             <div style={{display:"flex",alignItems:"center",gap:6}}>
               <svg width={14} height={14}><path d="M 7 1.5 L 12.5 7 L 7 12.5 L 1.5 7 Z" fill="#12121f"
                 stroke="#999" strokeWidth={1.5} strokeDasharray="3 2"/></svg>
-              imputed (via ECI↔AECI fit) or estimated (from TH)
+              imputed (via ECI↔AECI fit), converted from an older AECI vintage, or estimated (from TH)
             </div>
             <div style={{display:"flex",alignItems:"center",gap:6}}>
               <svg width={12} height={12}><circle cx={6} cy={6} r={4.5} fill="#12121f" stroke="#999" strokeWidth={2}/></svg>
@@ -1857,7 +1861,9 @@ function App() {
               "Anthropic internal ECI (AECI; scores from Anthropic's AI R&D Risk Update, Dec 2026, Fig. 2.1.1.A, digitized; whiskers are its global 95% ranges)"}. Filled dots are
               measured scores; dashed diamonds are imputed through the fitted ECI↔AECI line
               (AECI = {FITS.eciAeci.a.toFixed(2)} + {FITS.eciAeci.b.toFixed(3)}·ECI, within-variant
-              Claude pairs). Trends are linear fits to the running-max frontier over measured
+              Claude pairs){yMode==="aeci" && <>, or — for Claude models missing from the current
+              vintage (Opus 4.7, 4.8) — converted from an older vintage's AECI by a line fitted on
+              the models both vintages share</>}. Trends are linear fits to the running-max frontier over measured
               scores only — imputed and estimated points are plotted but never set the frontier —
               split at the same mid-2024 break as the time-horizon view. One deliberate exception:
               "Model 7 (unreleased)" is an internal Anthropic model with no public release, shown by

@@ -113,3 +113,7 @@ vintage,series,entity,target_date,predicted,unit,actual,actual_date,note
 2026-12-17,th_p80,Opus 5,,10.3,hours,,,"re-prediction on the Dec 2026 risk-update AECI vintage (Opus 5 170.73 -> 170.39, digitized); earlier rows stand"
 2026-12-17,th_p50,Opus 4.8,,26.0,hours,,,"re-prediction: back to implied AECI 163.7 (not in the Dec 2026 risk-update vintage); earlier rows stand"
 2026-12-17,th_p80,Opus 4.8,,4.0,hours,,,"re-prediction: back to implied AECI 163.7 (not in the Dec 2026 risk-update vintage); earlier rows stand"
+2026-12-17,th_p50,Opus 4.7,,17.0,hours,,,"re-prediction: AECI 160.74 converted from the RSI-paper vintage (Kaplan) to the Dec 2026 risk-update scale; earlier rows stand"
+2026-12-17,th_p80,Opus 4.7,,2.6,hours,,,"re-prediction: AECI 160.74 converted from the RSI-paper vintage (Kaplan) to the Dec 2026 risk-update scale; earlier rows stand"
+2026-12-17,th_p50,Opus 4.8,,27.3,hours,,,"re-prediction: AECI 164.03 converted from the RSI-paper vintage (Kaplan) to the Dec 2026 risk-update scale; earlier rows stand"
+2026-12-17,th_p80,Opus 4.8,,4.2,hours,,,"re-prediction: AECI 164.03 converted from the RSI-paper vintage (Kaplan) to the Dec 2026 risk-update scale; earlier rows stand"
