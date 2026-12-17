@@ -119,7 +119,7 @@ const LOCAL = {
   if (opus) {
     await page.mouse.move(opus.x, opus.y);
     await page.waitForTimeout(600);
-    if (!await page.evaluate(() => document.body.innerText.includes('Jan 23, 2026 (developed), Feb 5, 2026 (released)')))
+    if (!await page.evaluate(() => document.body.innerText.includes('Jan 25, 2026 (developed), Feb 5, 2026 (released)')))
       failures.push('Opus 4.6 tooltip: developed/released date line missing or off by a day');
     await page.screenshot({ path: 'chart_tooltip_th.png' });
   }

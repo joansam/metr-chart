@@ -428,6 +428,57 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
     is the new measured ECI record. The refresh alone would give 16.28; the
     four new models add +0.4. AECI unchanged at 22.72. The anchored trend
     is still Model 7 (Dec 25, the newest point).
+- **AECI vintage swap, Dec 17 2026 (AI R&D Risk Update, Fig. 2.1.1.A).**
+  Anthropic's "AI R&D Risk Update: December 2026" (anthropic.com/document/
+  dec-2026-aird-risk-update -> assets.claude.com PDF, p. 8) charts AECI
+  scores "updated after" the Dec 4 data behind the RSI paper and Kaplan's
+  post. So it is the newest vintage and, by the one-vintage rule, replaces
+  the file whole (`source=aird_dec2026`).
+  - *Digitized, not exact.* The figure is a 2048x1317 PNG (kept, with its
+    config, in `analysis/figures/`), read by the new
+    `analysis/digitize_figure.py`. Each marker centre comes from a circle
+    fit to ~150 sub-pixel edge points along rays, dropping rays that hit
+    neighbours, so overlapping markers aren't biased. Axes come from
+    gridlines (snapped to whole pixels in this image; 9-line fit, residual
+    ≤0.05 pts) and tick marks (≤0.3 d). Error bars come from following each
+    marker's own whisker to its cap.
+  - *Accuracy.* Self-test on synthetic charts in the same style (`--selftest`,
+    6 charts x 18 markers, with overlaps): worst error 0.03 pts per value,
+    0.2 d per date, 0.11 pts per CI end. A cap that can't be seen is left
+    blank, never guessed.
+  - *Real figure.* Filled-marker radii agree to 0.07 px and edge residuals
+    are 0.03–0.06 px. An end-to-end check refits the figure's own trend from
+    the digitized points: 14.95 -> 32.60 pts/yr with a break on Oct 8 2025,
+    vs the legend's "15.0/yr, breakpoint Oct 2025 -> 32.6/yr, 2.17x" (2.18x
+    here). Claude 3.5 Sonnet reads 129.91. It is exactly 130.00 in the RSI
+    paper and Kaplan's post, plausibly a fixed anchor of the scale; if so,
+    ~0.1 pts is the digitizing error here. Treat values as ±0.1.
+  - *CIs are back.* They are the figure's thin grey global 95% ranges
+    (1,000 IRT refits resampling benchmarks), not the violet "gap to 3 prior
+    releases" bars. Claude 3.5 Sonnet's range is narrower than its marker
+    (< ±1.2), so its CI is blank.
+  - *Values vs the Dec 4 vintage.* 2026 models are mostly 0.5–0.85 lower
+    (Mythos 5.2 179.44 -> 178.89, Opus 5.5 177.37 -> 176.85, Mythos Preview
+    167.95 -> 167.10). Model 7 is higher, 186.32 -> 187.06. Models before
+    2025 are within ±0.3. Internal dates move by 0–1.5 d, except Mythos 5.1:
+    Aug 6 -> Aug 16 (Kaplan had flagged that point as "an earlier internal
+    version"). Excluded internal models: Model 2 early 171.30 (Jul 10),
+    Model 2 175.15 (Aug 7), Model 4 181.16 (Sep 26), Model 5 179.35 (Oct 21,
+    hollow), Model 6 182.86 (Nov 6).
+  - *Opus 4.7/4.8 drop out again.* They are not in this figure, and the
+    one-vintage rule doesn't mix in the Dec 4 values added earlier the same
+    day. Measured cost: they return to the implied-AECI route, 16.7 -> 17.3
+    h and 26.8 -> 26.0 h, and ECI<->AECI goes n 12 -> 10.
+  - *Fits.* AECI->TH (n=8): 4.87 -> 4.81 pts per doubling, R² 0.988 ->
+    0.987. ECI<->AECI: -29.16 + 1.2110*ECI (n=12) -> -27.62 + 1.1983*ECI
+    (n=10, R² 0.986). ECI-side fits are unchanged.
+  - *Predictions (p50).* Model 7 607 -> 754 h (+24%: its AECI rose while
+    the fit barely moved). Mythos 5.2 228 -> 232 h, Opus 5.5 170 -> 173 h,
+    Opus 5 66 -> 68 h, Mythos 5.1 114 -> 111 h, Mythos Preview 44 -> 43 h.
+    Fable models move <1% (the implied-AECI line shifted with the vintage).
+  - *Frontier trends.* AECI 22.72 -> 22.67 pts/yr (n=15). Without Model 7
+    it is 21.82, so Model 7's display-scope effect is now +0.85. ECI is
+    unchanged at 16.68.
 - **METR inside the ECI (checked Oct 4 2026): measured, small, left alone.**
   Epoch's index takes METR Time Horizons' average task score as one of its
   60 benchmarks, so every METR-tested model's public ECI partly encodes the

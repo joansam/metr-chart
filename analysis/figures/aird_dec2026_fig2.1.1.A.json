@@ -1,0 +1,26 @@
+{
+  "source": "Anthropic, 'AI R&D Risk Update: December 2026' (anthropic.com/document/dec-2026-aird-risk-update), p. 8, Figure 2.1.1.A 'Anthropic ECI over time'. PNG extracted unchanged from the PDF (image xref 85, 2048x1317).",
+  "image": "aird_dec2026_fig2.1.1.A.png",
+  "plot_box": [158, 330, 1925, 1192],
+  "y_gridlines": [120, 130, 140, 150, 160, 170, 180, 190, 200],
+  "x_ticks": ["2024-04-01", "2024-07-01", "2024-10-01", "2025-01-01", "2025-04-01", "2025-07-01",
+              "2025-10-01", "2026-01-01", "2026-04-01", "2026-07-01", "2026-10-01"],
+  "grid_color": [227, 226, 221],
+  "axis_color": [102, 102, 100],
+  "whisker_color": [185, 183, 174],
+  "bar_color": [189, 184, 236],
+  "ring_color": [115, 114, 108],
+  "marker_radius": 9.8,
+  "ring_width": 2.8,
+  "fill_colors": [[115, 114, 108], [240, 140, 176], [194, 24, 91], [237, 161, 0],
+                  [235, 104, 52], [11, 78, 162], [86, 180, 233], [0, 158, 115]],
+  "markers": [
+    ["Claude 3 Opus", "filled"], ["Claude 3.5 Sonnet", "filled"], ["Claude 3.5 Sonnet (new)", "filled"],
+    ["Claude 3.7 Sonnet", "filled"], ["Claude Opus 4", "filled"], ["Claude Sonnet 4.5", "filled"],
+    ["Claude Opus 4.5", "filled"], ["Claude Opus 4.6", "filled"], ["Mythos Preview (Early)", "filled"],
+    ["Claude Mythos Preview", "filled"], ["Claude Mythos 5", "filled"], ["Model 2 early", "filled"],
+    ["Claude Opus 5", "hollow"], ["Model 2", "filled"], ["Claude Mythos 5.1", "hollow"],
+    ["Claude Opus 5.5", "filled"], ["Claude Mythos 5.2", "filled"], ["Model 4", "filled"],
+    ["Model 5", "hollow"], ["Model 6", "filled"], ["Model 7", "filled"]
+  ]
+}

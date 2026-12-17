@@ -60,7 +60,7 @@ are allowed on the owner's say-so. There are two conditions:
   lines, which are fits too and do move when a scope choice adds a new frontier
   point.
 Example: the unreleased "Model 7" (Dec 2026) changes no conversion fit, and
-moves the AECI frontier trend 22.0 -> 22.7 pts/yr; it is labelled and
+moves the AECI frontier trend 21.8 -> 22.7 pts/yr; it is labelled and
 documented.
 
 Worked example, for calibration: Opus 5 beat the previous AECI record, so the

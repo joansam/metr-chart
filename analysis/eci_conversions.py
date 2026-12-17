@@ -18,14 +18,15 @@ Data sources:
       model keyed by Epoch's model name. Epoch's ECI DOES include METR Time
       Horizons as one of ~60 input benchmarks, so fit 2 is slightly circular;
       the measured effect is <2% on any prediction (see analysis/NOTES.md).
-    - AECI: analysis/data/aeci_systemcards.csv - one vintage only: Figure 1
-      of "Recursive Self-Improvement and the Pace of AI Progress" (Anthropic
-      Institute Working Paper 2026-04, Dec 10 2026; AECI scores as of Dec 4
-      2026). The figure is vector, so every value is read exactly from the
-      PDF's drawing coordinates (see analysis/NOTES.md). It publishes no CIs,
-      so the CI columns are blank. Anthropic rerun the ECI fit globally at
-      each release, so values drift between vintages (Mythos 5.1: 161.98 in
-      its own card -> 172.62 in the Fable 5.2 card -> 174.58 here), which is
+    - AECI: analysis/data/aeci_systemcards.csv - one vintage only: Figure
+      2.1.1.A of Anthropic's "AI R&D Risk Update: December 2026" (scores
+      updated after the Dec 4 data in the RSI working paper). The figure is a
+      raster, read with analysis/digitize_figure.py (config and image in
+      analysis/figures/; sub-pixel, ~±0.1 pts; see NOTES.md). CIs are its
+      global 95% ranges (Claude 3.5 Sonnet's is hidden behind the marker).
+      Anthropic rerun the ECI fit globally at each release, so values drift
+      between vintages (Mythos 5.1: 161.98 in its own card -> 172.62 in the
+      Fable 5.2 card -> 174.58 in the RSI paper -> 173.79 here), which is
       why vintages are never mixed. See the `source` column.
 
 Usage:
@@ -189,7 +190,7 @@ PREDICTED_DATES = {
     # ~Oct 1, as it did for the earlier models).
     "Claude Mythos 5.2":     "2026-11-09",
     "Claude Fable 5.2":      "2026-11-09",
-    # Internal date Nov 10 2026 (the RSI paper's Figure 1) + a 45-day
+    # Internal date Nov 10 2026 (RSI paper Fig. 1; risk update agrees) + a 45-day
     # release delay (owner's choice, Dec 14). For reference, the Mythos-class
     # delays in that figure: Preview 6 d, Mythos 5 9 d, 5.1 26 d, 5.2 49 d
     # (mean 22.5 d, which gave the earlier Dec 3 date).
@@ -599,7 +600,7 @@ def report(rows, fits, eci_all):
             print(f"{r['name']:24s} ECI  {r['eci']:6.2f} -> implied AECI {f['predict'](r['eci']):6.1f}")
     print("\nBarry's Jun 20 post predictions (Mythos 5: p50 61.3 h, p80 8.2 h) were"
           " made on the Fable 5 card's AECI vintage; the current file is the"
-          " Dec 4 2026 RSI-paper vintage, so they no longer reproduce exactly (see NOTES.md).")
+          " Dec 2026 risk-update vintage, so they no longer reproduce exactly (see NOTES.md).")
 
 
 def convert(fits, eci=None, aeci=None, lab=None):
