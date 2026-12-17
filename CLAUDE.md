@@ -69,6 +69,14 @@ keep it out, on the theory that a distilled model isn't an independent frontier
 push. It was removed — it moved the trend by 0.3% and would have been the only
 per-model exception in the whole chart. The uniform rule won.
 
+## Push to main by default
+
+Standing instruction from the owner (Dec 17 2026), overriding the usual
+"develop on a branch, push to main only with explicit approval" rule: once
+a change is committed and the four checks below pass, push it to `main` (that
+deploys the GitHub Pages site) as well as to the working branch. Don't ask
+first. If a check fails, don't push to main; report the failure.
+
 # Where things live
 
 - `analysis/NOTES.md` — project context that isn't in the code: data
