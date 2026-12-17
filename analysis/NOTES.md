@@ -332,9 +332,8 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
     GPT-6.1 Terra), and labs not on the chart (Meta's Muse Wonder 162.02,
     xAI) were left out. The Nov 13 refresh added, by the same rule, Kimi
     K3.1 Pro (Oct 23; 161.37; pooled fit, no Moonshot METR data) -> 16.1 h
-    p50. Gemini 4 Carbon (169.76) is listed by Epoch as *unreleased*, so
-    like the card's internal model it is out of the chart's scope until it
-    ships. Neither new model sets the ECI frontier (GPT-6
+    p50. Gemini 4 Carbon (169.76) was then listed by Epoch as *unreleased*, so
+    it stayed out of scope; it shipped Nov 10 and was added Dec 17. Neither new model sets the ECI frontier (GPT-6
     Astra's 169.07 is still the measured record).
   - *GPT-5.3 Codex lost its ECI* (no row in the Nov 9 file), so it is now
     "estimated from TH" like Codex Max and drops out of the ECI fits. Its
@@ -381,6 +380,54 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
   - *Frontier trends:* AECI 20.6 -> 22.72 pts/yr (22.04 without Model 7);
     the paper's own fit, which includes the internal models, is 15.3/yr
     breaking to 32.3/yr at Oct 2025. ECI unchanged at 16.6.
+- **Kaplan post + Epoch refresh, Dec 17 2026.**
+  - *Kaplan's Dec 4 post* ("Measuring model capabilities for pacing the
+    frontier", anthropic.com/research/measuring-capabilities-pacing-frontier)
+    draws its charts from data embedded in the page (series,x,y,label CSV).
+    The values come straight from there, with no digitizing. It is the same
+    Dec 4 data as the RSI paper, which says so. Every Claude model in both
+    matches to within 0.05, so it is the same scale, not a rescaled one. It is
+    published to 1 decimal.
+  - *Opus 4.7 161.1 and Opus 4.8 164.4 AECI added* (`source=kaplan_post`;
+    internal dates Apr 10 / May 18, from decimal years 2026.274 / .378 at
+    doy/365, ±1 day). They are absent from the RSI paper's chart but part of
+    the same vintage, so including them is the uniform rule. Measured effect:
+    ECI<->AECI gains 2 pairs (n 10 -> 12). Opus 4.7 16.6 -> 16.7 h and Opus
+    4.8 25.4 -> 26.8 h, now routed through their measured AECI. Neither is an
+    AECI frontier point (Mythos Preview's 167.95 is already above them).
+  - *Fable AECI: kept imputed (owner's call).* Kaplan labels the scores
+    169.9 / 174.6 / 179.4 "Fable 5 / 5.1 / 5.2"; the RSI paper labels the
+    identical scores and dates "Mythos 5 / 5.1 / 5.2". So Anthropic measures
+    one score per underlying model, and the Fable 5.1 point is "from an
+    earlier internal version of that model". Using those scores for Fable
+    would have meant: ECI<->AECI n 10 -> 13 (R² 0.989 -> 0.992), and Fable 5
+    / 5.1 / 5.2 51.6 / 83.8 / 250.2 h -> 58.7 / 114.1 / 227.9 h (measured
+    on the old ECI file). Not adopted. Fable models keep the ECI -> implied
+    AECI route.
+  - *Kaplan's OpenAI AECI series* (13 models, GPT-4 120.2 ... GPT-6.2 Astra
+    176.4, run at public settings, "not like-for-like") is recorded here but
+    not used: the AECI stays Anthropic-only (owner's call).
+  - *Epoch refresh (Dec 17 download).* The ECI file was replaced whole.
+    Epoch re-ran the index: 248 of 256 scores moved and 16 models are new.
+    The newest Claude models fell most: Fable 5.2 173.44 -> 172.06, Fable
+    5.1 166.99 -> 166.05, Opus 5.5 168.54 -> 167.79. The anchors are
+    unchanged (3.5 Sonnet 130, GPT-5 150). ECI<->AECI: -26.46 + 1.1909*ECI
+    -> -29.16 + 1.2110*ECI (n=12, R² 0.989). Pooled ECI->TH R² 0.976 ->
+    0.974, 4.77 pts/doubling. Lab-adjusted R² 0.984 -> 0.982 (Anthropic ~1.31x
+    OpenAI, ~1.51x Google). Predictions: Fable 5.2 250 -> 221 h (implied AECI
+    180.1 -> 179.2, now 0.2 below Kaplan's 179.4), Fable 5.1 84 -> 78 h,
+    GPT-6.1 Sol 44 -> 41 h, others within ±6%. Gemini 4 Argon is re-dated
+    Sep 30 -> Oct 13 (Epoch now lists it as API access).
+  - *New models (owner's say-so):* GPT-6.2 Astra (Nov 17; 170.54) -> 60 h,
+    GPT-6.3 Astra (Dec 11; 175.08) -> 118 h, Gemini 4 Carbon (Nov 10;
+    168.64; Epoch now lists it as released, API access) -> 39 h, and Gemini
+    4 Neon (Nov 18; 170.48) -> 52 h p50, all via lab-adjusted fits. Not
+    added: GPT-6.2 Sol, Gemini 4 Hydrogen, GLM-5.4 (156.66), Qwen4-Max, and
+    others.
+  - *Frontier trends:* ECI 16.63 -> 16.68 pts/yr (n 15 -> 16). GPT-6.3 Astra
+    is the new measured ECI record. The refresh alone would give 16.28; the
+    four new models add +0.4. AECI unchanged at 22.72. The anchored trend
+    is still Model 7 (Dec 25, the newest point).
 - **METR inside the ECI (checked Oct 4 2026): measured, small, left alone.**
   Epoch's index takes METR Time Horizons' average task score as one of its
   60 benchmarks, so every METR-tested model's public ECI partly encodes the

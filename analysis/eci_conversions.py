@@ -123,11 +123,20 @@ MODELS = {
     # GPT-6.1 Sol: top-scoring model of the GPT-6.1 release (Terra is the
     # lower tier), so it is the generation's flagship by the same rule.
     "GPT-6.1 Sol":             (None,                                 "GPT-6.1 Sol",                      "openai"),
+    # GPT-6.2 Astra (Nov 17; Sol is the lower tier) and GPT-6.3 Astra (Dec 11):
+    # added on the owner's say-so (Dec 17). ECI only; openai lab-adjusted fit.
+    "GPT-6.2 Astra":           (None,                                 "GPT-6.2 Astra",                    "openai"),
+    "GPT-6.3 Astra":           (None,                                 "GPT-6.3 Astra",                    "openai"),
     "Gemini 3 Pro":            ("gemini_3_pro",                       "Gemini 3 Pro",                     "google"),
     "Gemini 3.1 Pro":          ("gemini_3_1_pro",                     "Gemini 3.1 Pro",                   "google"),
-    # Google's next flagship (Epoch lists it as limited access). No METR run;
+    # Google's next flagship (limited access Sep 30, API Oct 13). No METR run;
     # routes through the google lab-adjusted ECI fit.
     "Gemini 4 Argon":          (None,                                 "Gemini 4 Argon",                   "google"),
+    # Gemini 4 Carbon (Nov 10; out of scope while Epoch listed it unreleased)
+    # and Gemini 4 Neon (Nov 18): added on the owner's say-so (Dec 17). ECI
+    # only; google lab-adjusted fit.
+    "Gemini 4 Carbon":         (None,                                 "Gemini 4 Carbon",                  "google"),
+    "Gemini 4 Neon":           (None,                                 "Gemini 4 Neon",                    "google"),
     # Open-weights reference models (open-vs-closed gap): public ECI only, no
     # METR run and no AECI, so they never enter any fit. Their labs have no
     # METR data either, so predictions fall back to the pooled ECI fit.
@@ -190,7 +199,13 @@ PREDICTED_DATES = {
     # Announced (and dated by Epoch) Sep 3; public/API release was Sep 4.
     "GPT-6 Astra":           "2026-09-03",
     "GPT-6.1 Sol":           "2026-09-29",
-    "Gemini 4 Argon":        "2026-09-30",
+    "GPT-6.2 Astra":         "2026-11-17",
+    "GPT-6.3 Astra":         "2026-12-11",
+    # Epoch re-dated Argon from Sep 30 (limited access) to Oct 13 (API access)
+    # in its Dec 2026 file; the chart follows Epoch's date.
+    "Gemini 4 Argon":        "2026-10-13",
+    "Gemini 4 Carbon":       "2026-11-10",
+    "Gemini 4 Neon":         "2026-11-18",
     "DeepSeek-R1":           "2025-01-20",
     "GLM-5.2":               "2026-06-16",
     "Kimi K3":               "2026-07-16",
