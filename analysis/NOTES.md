@@ -506,6 +506,29 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
   - *Frontier trends.* AECI 22.72 -> 22.67 pts/yr (n=15). Without Model 7
     it is 21.82, so Model 7's display-scope effect is now +0.85. ECI is
     unchanged at 16.68.
+- **Weekly update, Dec 18 2026 (first scheduled run).**
+  - *Releases checked:* Anthropic, none since Mythos/Fable 5.2 (Nov 9).
+    OpenAI, none since GPT-6.3 Astra (Dec 11, already on the chart). Google:
+    Gemini Helium (Dec 18; a cheaper Hydrogen successor, not in Epoch yet),
+    Gemini Titanium (Dec 17; gated cyber-defence model, not in Epoch), and
+    Gemini Decision 2 (Dec 15; a classifier, out of scope). Helium and
+    Titanium are inside the 3-day wait, so next week's run picks them up if
+    Epoch scores them. No new AECI publication.
+  - *Epoch refresh (Dec 18 download).* Replaced whole. One new row, Mistral
+    5 Flash Preview (Dec 17, 160.37), out of scope. Small re-run drift
+    elsewhere. Fable 5.2 172.06 -> 172.51, Opus 5.5 167.79 -> 168.18, Fable
+    5.1 166.05 -> 166.36, GPT-6.3 Astra 175.08 -> 174.70. Anchors unchanged.
+    ECI<->AECI: -27.62 + 1.1983*ECI -> -26.37 + 1.1892*ECI (n=10, R² 0.987).
+    Pooled ECI->TH 4.77 -> 4.79 pts/doubling (R² 0.974). Lab-adjusted R²
+    unchanged at 0.982. AECI->TH unchanged.
+  - *Predictions (p50):* GPT-6.3 Astra 118 -> 110 h (-7%), GPT-6 Astra 46 ->
+    48 h, GPT-6.1 Sol 41 -> 43 h, GPT-6.2 Astra 60 -> 63 h, Fable 5.2 222 ->
+    229 h (+3%). Everything else is within ±4%. Measured-AECI Claude
+    predictions are unchanged.
+  - *Frontier trends:* ECI 16.68 -> 16.75 pts/yr (n 16 -> 17). The uniform
+    running-max rule now admits Gemini 3.1 Pro (Feb 19; 156.02 -> 156.25),
+    which edges past Opus 4.6 (Feb 5; 156.21) by 0.04. AECI unchanged at
+    22.67.
 - **METR inside the ECI (checked Oct 4 2026): measured, small, left alone.**
   Epoch's index takes METR Time Horizons' average task score as one of its
   60 benchmarks, so every METR-tested model's public ECI partly encodes the
