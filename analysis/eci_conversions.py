@@ -138,6 +138,9 @@ MODELS = {
     # added on the owner's say-so (Dec 17). ECI only; openai lab-adjusted fit.
     "GPT-6.2 Astra":           (None,                                 "GPT-6.2 Astra",                    "openai"),
     "GPT-6.3 Astra":           (None,                                 "GPT-6.3 Astra",                    "openai"),
+    # GPT-Ada (Dec 21, limited access): added on release day at the owner's
+    # request, ahead of the usual 3-day wait, so it carries an ECI_NOTE.
+    "GPT-Ada":                 (None,                                 "GPT-Ada",                          "openai"),
     "Gemini 3 Pro":            ("gemini_3_pro",                       "Gemini 3 Pro",                     "google"),
     "Gemini 3.1 Pro":          ("gemini_3_1_pro",                     "Gemini 3.1 Pro",                   "google"),
     # Google's next flagship (limited access Sep 30, API Oct 13). No METR run;
@@ -213,6 +216,7 @@ PREDICTED_DATES = {
     "GPT-6.1 Sol":           "2026-09-29",
     "GPT-6.2 Astra":         "2026-11-17",
     "GPT-6.3 Astra":         "2026-12-11",
+    "GPT-Ada":               "2026-12-21",
     # Epoch re-dated Argon from Sep 30 (limited access) to Oct 13 (API access)
     # in its Dec 2026 file; the chart follows Epoch's date.
     "Gemini 4 Argon":        "2026-10-13",
@@ -231,6 +235,13 @@ HTML = os.path.join(HERE, "..", "index.html")
 RELEASE_NOTE = {
     "Model 7 (unreleased)":   "predicted, 45-day delay",
     "Mythos Preview (Early)": None,
+}
+
+# Tooltip tag for a measured ECI that isn't settled yet. Display only: the
+# score is used like any other. Remove the entry once Epoch's coverage is
+# in line with its peers'.
+ECI_NOTE = {
+    "GPT-Ada": "provisional: 11 benchmarks",
 }
 
 # analysis name -> index.html display name, where they differ (so score-mode
@@ -487,6 +498,7 @@ def idx_rows(rows, fits):
                     "eci": eci, "aeci": aeci,
                     "eciImp": eci_imp, "aeciImp": aeci_imp,
                     "eciEst": est, "aeciEst": est, "aeciConv": conv,
+                    "eciNote": ECI_NOTE.get(r["name"], ""),
                     "aeciLo": None if (aeci_imp or est) else r["aeciLo"],
                     "aeciHi": None if (aeci_imp or est) else r["aeciHi"],
                     "p50": r["p50"], "p80": r["p80"], "l": r["lab"]})
@@ -517,6 +529,8 @@ def emit_js(preds, idx, fits, dev):
     lines.append("const IDX_RAW = [")
     for r in idx:
         flags = "".join(f", {k}: true" for k in ("eciImp", "aeciImp", "eciEst", "aeciEst", "aeciConv") if r[k])
+        if r["eciNote"]:
+            flags += f', eciNote: "{r["eciNote"]}"'
         ci = (f', aeciLo: {r["aeciLo"]}, aeciHi: {r["aeciHi"]}'
               if r["aeciLo"] is not None else "")
         th = (f', p50: {r["p50"]}, p80: {r["p80"]}' if r["p50"] is not None else "")
@@ -579,6 +593,7 @@ def check_html(preds, idx, fits, dev):
                       r'eci:\s*([\d.]+),\s*aeci:\s*([\d.]+)'
                       r'(,\s*eciImp:\s*true)?(,\s*aeciImp:\s*true)?'
                       r'(,\s*eciEst:\s*true)?(,\s*aeciEst:\s*true)?(,\s*aeciConv:\s*true)?'
+                      r'(?:,\s*eciNote:\s*"([^"]*)")?'
                       r'(?:,\s*aeciLo:\s*([\d.]+),\s*aeciHi:\s*([\d.]+))?'
                       r'(?:,\s*p50:\s*([\d.]+),\s*p80:\s*([\d.]+))?', html)
         if not m:
@@ -586,14 +601,15 @@ def check_html(preds, idx, fits, dev):
             ok = False
             continue
         compare(r["n"], [r["d"], r["eci"], r["aeci"], r["eciImp"], r["aeciImp"],
-                         r["eciEst"], r["aeciEst"], r["aeciConv"],
+                         r["eciEst"], r["aeciEst"], r["aeciConv"], r["eciNote"],
                          r["aeciLo"] or 0.0, r["aeciHi"] or 0.0,
                          r["p50"] or 0.0, r["p80"] or 0.0],
                 [m.group(1), float(m.group(2)), float(m.group(3)),
                  bool(m.group(4)), bool(m.group(5)),
                  bool(m.group(6)), bool(m.group(7)), bool(m.group(8)),
-                 float(m.group(9) or 0), float(m.group(10) or 0),
-                 float(m.group(11) or 0), float(m.group(12) or 0)])
+                 m.group(9) or "",
+                 float(m.group(10) or 0), float(m.group(11) or 0),
+                 float(m.group(12) or 0), float(m.group(13) or 0)])
     m = re.search(r"const DEV_DATES = \{(.*?)\n\};", html, re.S)
     got = {} if not m else {
         g[0]: {"dev": g[1], "rel": None if g[2] == "null" else g[2].strip('"')}

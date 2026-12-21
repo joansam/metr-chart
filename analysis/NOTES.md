@@ -560,6 +560,39 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
     whisker walk stops after 6 px of empty background, so a label beyond the
     end is no longer read as a cap. The risk-update figure re-reads
     identically and the self-test accuracy is unchanged.
+- **GPT-Ada added + Epoch refresh, Dec 21 2026.**
+  - *GPT-Ada* (OpenAI, limited access, Dec 21): Epoch ECI **177.39** [172.72,
+    182.81]. Added on release day at the owner's request, ahead of the usual
+    3-day wait. The score is thin: 11 benchmarks, vs 15 for GPT-6.3 Astra and
+    20-28 for other recent flagships, and several of the 11 are at or near
+    100%. So the tooltip tags it "provisional: 11 benchmarks" (`ECI_NOTE` in
+    `eci_conversions.py`, display only). Update or drop the tag at each
+    refresh as coverage grows (count distinct benchmarks per model in the
+    zip's `processed_data_for_eci.csv`). Prediction: 182 h p50 / 30 h p80 via
+    the openai lab-adjusted ECI fit. It enters no conversion fit.
+  - *Epoch refresh.* Replaced whole; 16 new rows, 268 moved. Bigger than
+    usual at the old end: GPT-4 121.57 -> 122.76, GPT-4o 128.13 -> 128.58.
+    That steepens the ECI->TH fits: pooled 4.79 -> 4.67 pts/doubling (R²
+    0.975), lab-adjusted slope 0.1472 -> 0.1508 (R² 0.984). ECI<->AECI:
+    -26.37 + 1.1892*ECI -> -27.68 + 1.1985*ECI (n=10, R² 0.989).
+  - *Predictions (p50):* a steeper line lifts the far end most. Gemini 4
+    Carbon 41 -> 50 h, Gemini 4 Neon 50 -> 61 h, GPT-6 Astra 48 -> 55 h,
+    GPT-6.2 Astra 63 -> 70 h, GPT-6.3 Astra 110 -> 122 h, Gemini 4 Argon
+    28 -> 31 h, Fable 5.2 229 -> 222 h. Measured-AECI models are unchanged.
+  - *Frontier trend (ECI):* 16.75 -> 16.85 pts/yr from the refresh (Claude 3.7
+    joins the running max, Gemini 3.1 Pro leaves it), then -> **17.29** with
+    GPT-Ada (n=18). AECI unchanged at 22.86.
+  - *OpenAI's own index (OECI): not used yet.* openai.com and
+    deploymentsafety.openai.com were blocked by the session's network policy.
+    OECI is OpenAI's variant of the index (public plus internal benchmarks),
+    so its scores must not be plotted as Epoch ECI; they'd need a conversion
+    line fitted on shared models, like the older AECI vintages.
+    Second-hand, unverified: a tutorial site gives GPT-Ada 176.9 and GPT-6.3
+    Astra 174.6 on OECI v1.3; search text for OpenAI's Ada addendum quotes a
+    provisional Epoch ECI of 178. Internal models: a Dec 15 LessWrong post
+    (Dewi Gould, "Comparing Anthropic's and OpenAI's AI R&D metrics") says
+    OpenAI had published no OECI for them. Not checked against OpenAI's own
+    Dec 21 documents.
 - **METR inside the ECI (checked Oct 4 2026): measured, small, left alone.**
   Epoch's index takes METR Time Horizons' average task score as one of its
   60 benchmarks, so every METR-tested model's public ECI partly encodes the

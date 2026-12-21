@@ -161,6 +161,19 @@ const LOCAL = {
     await page.waitForTimeout(300);
   }
 
+  // GPT-Ada's ECI rests on few benchmarks: its tooltip must say provisional.
+  const ada = await dotOf('GPT-Ada');
+  if (!ada) failures.push('GPT-Ada dot missing in TH view');
+  else {
+    await page.mouse.move(ada.x, ada.y);
+    await page.waitForTimeout(600);
+    if (!await page.evaluate(() => /ECI: [\d.]+ \(provisional: \d+ benchmarks\)/.test(document.body.innerText)))
+      failures.push('GPT-Ada tooltip: provisional tag missing');
+    await page.screenshot({ path: 'chart_tooltip_ada.png' });
+    await page.mouse.move(60, 60);
+    await page.waitForTimeout(300);
+  }
+
   // Opus 4.8 is missing from the current AECI vintage: its score is converted
   // from the older one, and the tooltip must say so (score line and route).
   const o48 = await dotOf('Opus 4.8');
