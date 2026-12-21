@@ -25,7 +25,10 @@ Usage:
 A config names the image, the gridline values (bottom to top), the x tick
 dates (left to right), the plot-area box, and the markers' names in left-to-
 right order with "filled"/"hollow" (the run fails if the counts or kinds
-disagree, rather than guessing). Requires numpy, scipy and Pillow.
+disagree, rather than guessing). `ring_colors` lists the hollow markers'
+colours when there is more than one (else `ring_color`), and `whiskers` gives
+{name: {"color": [r,g,b], "cap_half_width": px}} for any marker whose error bar
+isn't drawn in the default style. Requires numpy, scipy and Pillow.
 """
 import argparse
 import datetime as dt
@@ -110,7 +113,7 @@ def linfit(px, val):
 
 
 # ── marker detection ────────────────────────────────────────────────────────
-def seeds(img, box, fill_colors, ring_color, marker_radius, ring_width, tol=8.0,
+def seeds(img, box, fill_colors, ring_colors, marker_radius, ring_width, tol=8.0,
           min_ring_frac=0.35):
     """Approximate centres + radii of filled and hollow markers."""
     x0, y0, x1, y1 = box
@@ -137,11 +140,10 @@ def seeds(img, box, fill_colors, ring_color, marker_radius, ring_width, tol=8.0,
     # markers) votes for the points one ring-radius away; a ring's centre
     # collects votes from all of it, so a ring half-hidden under another
     # marker still peaks (a closed-ring test fails exactly there).
-    ring = color_mask(sub, ring_color, tol + 20)
+    outside = np.ones(sub.shape[:2], bool)
     for f in found:
-        if f["kind"] == "filled":
-            yy, xx = np.ogrid[:ring.shape[0], :ring.shape[1]]
-            ring &= (xx - (f["x"] - x0)) ** 2 + (yy - (f["y"] - y0)) ** 2 > (f["r0"] + 1.5) ** 2
+        yy, xx = np.ogrid[:sub.shape[0], :sub.shape[1]]
+        outside &= (xx - (f["x"] - x0)) ** 2 + (yy - (f["y"] - y0)) ** 2 > (f["r0"] + 1.5) ** 2
     def votes(mask, r_mid):
         ys, xs = np.nonzero(mask)
         acc = np.zeros(mask.shape)
@@ -157,12 +159,38 @@ def seeds(img, box, fill_colors, ring_color, marker_radius, ring_width, tol=8.0,
     yy, xx = np.ogrid[-15:16, -15:16]
     dd = np.hypot(xx, yy)
     ideal = votes((dd <= R) & (dd >= R - w), r_mid)[15, 15]
-    acc = votes(ring, r_mid)
-    peaks = (acc == ndimage.maximum_filter(acc, size=9)) & (acc >= min_ring_frac * ideal)
-    for py, px in zip(*np.nonzero(peaks)):
-        found.append({"kind": "hollow", "color": list(ring_color),
-                      "x": x0 + float(px), "y": y0 + float(py), "r0": R})
+    for ring_color in ring_colors:
+        acc = votes(color_mask(sub, ring_color, tol + 20) & outside, r_mid)
+        peaks = (acc == ndimage.maximum_filter(acc, size=9)) & (acc >= min_ring_frac * ideal)
+        for py, px in zip(*np.nonzero(peaks)):
+            found.append({"kind": "hollow", "color": list(ring_color),
+                          "x": x0 + float(px), "y": y0 + float(py), "r0": R})
     return found
+
+
+def ring_quality(img, f, marker_radius, ring_width, whisker_color, tol=12.0):
+    """(coverage, clear) for a hollow candidate: the share of angles that show
+    ring colour at the ring's radius, and the share of the interior that is
+    blank. Letters and crossing lines can collect votes, but they leave gaps
+    around the circle and ink inside it."""
+    t = np.linspace(0, 2 * np.pi, 72, endpoint=False)
+    r_mid, r_in = marker_radius - ring_width / 2, marker_radius - ring_width - 1.5
+    yy, xx = np.mgrid[-15:16, -15:16]
+    inner = np.hypot(xx, yy) <= r_in
+    best = (0.0, 0.0)
+    at = lambda y, x: img[np.clip(np.rint(y).astype(int), 0, img.shape[0] - 1),
+                          np.clip(np.rint(x).astype(int), 0, img.shape[1] - 1)]
+    for dx in np.arange(-1.5, 1.6, 0.5):
+        for dy in np.arange(-1.5, 1.6, 0.5):
+            cx, cy = f["x"] + dx, f["y"] + dy
+            hit = np.zeros(len(t), bool)
+            for dr in (-1, 0, 1):
+                px = at(cy + (r_mid + dr) * np.sin(t), cx + (r_mid + dr) * np.cos(t))
+                hit |= ((np.linalg.norm(px - np.asarray(f["color"], float), axis=1) <= tol)
+                        & (np.linalg.norm(px - np.asarray(whisker_color, float), axis=1) > 3))
+            clear = (at(cy + yy[inner], cx + xx[inner]).min(axis=1) > 245).mean()
+            best = max(best, (float(hit.mean()), float(clear)))
+    return best
 
 
 def circle_fit(pts, iters=4):
@@ -249,31 +277,36 @@ def refine(img, s, others, n_rays=200, skip_vertical_deg=14.0):
 
 
 # ── error-bar caps ──────────────────────────────────────────────────────────
-def whisker_maps(img, whisker_color, bar_color):
+def whisker_maps(img, whisker_color, bar_color, cap_half=6.0):
     """Opacity maps for the thin whisker (gridlines subtracted) and the bar."""
     a = alpha_map(img, whisker_color, 6.0)
     aw = np.where(np.isnan(a), 0.0, np.clip(a, 0, 1))
     # remove long horizontal features (gridlines): subtract a wide running
     # median along each row; caps and vertical lines are narrow and survive
-    aw = (aw - ndimage.median_filter(aw, size=(1, 41))).clip(0)
+    # (the window must be well over twice the cap's width, or caps go too)
+    win = max(41, int(6 * cap_half) | 1)
+    aw = (aw - ndimage.median_filter(aw, size=(1, win))).clip(0)
     b = alpha_map(img, bar_color, 8.0)
     ab = np.where(np.isnan(b), 0.0, np.clip(b, 0, 1))
     return aw, ab
 
 
-def cap_for(m, aw, ab, direction, max_gap=26, max_len=700):
+def cap_for(m, aw, ab, blank, direction, max_gap=26, max_blank=6, max_len=700, cap_half=6.0):
     """Follow marker m's whisker up (-1) or down (+1) to its end and return
     the sub-pixel row of the cap there, or None. The line may be hidden for up
-    to `max_gap` px where it passes behind another marker or label. The cap
+    to `max_gap` px where it passes behind another marker or label, but not
+    across more than `max_blank` px of empty background: that is past its end,
+    and whatever lies beyond (often a label) isn't part of it. The cap
     must show BOTH arms (3-6 px either side of the line); a neighbour's cap
-    crossing this column shows at most one."""
+    crossing this column shows at most one. `cap_half` is the cap's half-width:
+    anything reaching 1.5-3.5 px past it is a different feature."""
     cx = int(round(m["x"]))
     # only the column(s) under the line's sub-pixel centre: a neighbour's
     # whisker or cap one column over must not extend this one
     line_cols = sorted({int(math.floor(m["x"])), int(math.ceil(m["x"]))})
     y = int(round(m["y"] + direction * (m["r"] + 1.5)))
     last = y
-    gap = 0
+    gap = empty = 0
     H = aw.shape[0]
     for _ in range(max_len):
         y += direction
@@ -281,10 +314,11 @@ def cap_for(m, aw, ab, direction, max_gap=26, max_len=700):
             break
         present = aw[y, line_cols].max() >= 0.25 or ab[y, line_cols].max() >= 0.3
         if present:
-            last, gap = y, 0
+            last, gap, empty = y, 0, 0
         else:
             gap += 1
-            if gap > max_gap:
+            empty = empty + 1 if blank[y, line_cols].all() else 0
+            if gap > max_gap or empty > max_blank:
                 break
     # search for the cap from the end back toward the marker; arms are the
     # columns 2.2-6.5 px either side of the line's sub-pixel centre
@@ -292,6 +326,7 @@ def cap_for(m, aw, ab, direction, max_gap=26, max_len=700):
     lcols = [c for c in range(cx - 8, cx + 1) if 2.2 <= m["x"] - c <= 6.5]
     rcols = [c for c in range(cx, cx + 9) if 2.2 <= c - m["x"] <= 6.5]
     need = 0.9
+    reach = int(cap_half + 5)
     lo, hi = sorted((int(round(m["y"] + direction * (m["r"] + 2))), last + 3 * direction))
 
     def horiz(yy, cols):
@@ -310,8 +345,8 @@ def cap_for(m, aw, ab, direction, max_gap=26, max_len=700):
             continue
         left, right = horiz(yy, lcols), horiz(yy, rcols)
         # and it must END there: a neighbour's cap overhangs one side
-        lout = horiz(yy, [c for c in range(cx - 11, cx) if 7.5 <= m["x"] - c <= 9.5])
-        rout = horiz(yy, [c for c in range(cx, cx + 11) if 7.5 <= c - m["x"] <= 9.5])
+        lout = horiz(yy, [c for c in range(cx - reach, cx) if cap_half + 1.5 <= m["x"] - c <= cap_half + 3.5])
+        rout = horiz(yy, [c for c in range(cx, cx + reach) if cap_half + 1.5 <= c - m["x"] <= cap_half + 3.5])
         if min(left, right) >= need and max(lout, rout) <= 0.6:
             best = yy if best is None else (min(best, yy) if direction < 0 else max(best, yy))
     if best is None:
@@ -342,8 +377,12 @@ def digitize(cfg, base_dir=".", debug=None, quiet=False):
     xa, xb, xres = linfit(ticks, days)
     log(f"x scale: {1 / xb:.3f} px per day; tick residuals max {np.abs(xres).max():.2f} days")
 
-    raw = seeds(img, box, cfg["fill_colors"], cfg["ring_color"],
+    raw = seeds(img, box, cfg["fill_colors"], cfg.get("ring_colors") or [cfg["ring_color"]],
                 cfg["marker_radius"], cfg["ring_width"])
+    def is_ring(f):
+        cover, clear = ring_quality(img, f, cfg["marker_radius"], cfg["ring_width"], cfg["whisker_color"])
+        return cover >= 0.5 and clear >= 0.65
+    raw = [f for f in raw if f["kind"] == "filled" or is_ring(f)]
     raw.sort(key=lambda s: s["x"])
     markers = []
     for s in raw:
@@ -361,10 +400,14 @@ def digitize(cfg, base_dir=".", debug=None, quiet=False):
                            "\n  at x " + " ".join(f"{m['x']:.0f}" for m in markers))
 
     aw, ab = whisker_maps(img, cfg["whisker_color"], cfg["bar_color"])
+    blank = img.min(axis=-1) > 245
     caps = []
     rows = []
     for m, (name, kind) in zip(markers, names):
-        top, bot = cap_for(m, aw, ab, -1), cap_for(m, aw, ab, +1)
+        style = cfg.get("whiskers", {}).get(name)
+        half = style["cap_half_width"] if style else 6.0
+        maps = whisker_maps(img, style["color"], cfg["bar_color"], half) if style else (aw, ab)
+        top, bot = (cap_for(m, *maps, blank, sgn, cap_half=half) for sgn in (-1, +1))
         caps += [(m["x"], c) for c in (top, bot) if c is not None]
         hi = ya + yb * top if top is not None else None
         lo = ya + yb * bot if bot is not None else None

@@ -125,3 +125,5 @@ vintage,series,entity,target_date,predicted,unit,actual,actual_date,note
 2026-12-18,th_p80,GPT-6.1 Sol,,7.4,hours,,,"re-prediction after the Dec 18 Epoch refresh (ECI 168.29 (openai lab-adjusted ECI fit)); earlier rows stand"
 2026-12-18,th_p50,GPT-6 Astra,,48.3,hours,,,"re-prediction after the Dec 18 Epoch refresh (ECI 169.14 (openai lab-adjusted ECI fit)); earlier rows stand"
 2026-12-18,th_p80,GPT-6 Astra,,8.4,hours,,,"re-prediction after the Dec 18 Epoch refresh (ECI 169.14 (openai lab-adjusted ECI fit)); earlier rows stand"
+2026-12-21,th_p50,Opus 5.6,,418.1,hours,,,"AECI-fit prediction (AECI 182.97, Opus 5.6 system card Fig. 8.2.A, digitized; first-snapshot score)"
+2026-12-21,th_p80,Opus 5.6,,62.5,hours,,,"AECI-fit prediction (AECI 182.97, Opus 5.6 system card Fig. 8.2.A, digitized; first-snapshot score)"

@@ -22,7 +22,8 @@ Data sources:
       2.1.1.A of Anthropic's "AI R&D Risk Update: December 2026" (scores
       updated after the Dec 4 data in the RSI working paper). The figure is a
       raster, read with analysis/digitize_figure.py (config and image in
-      analysis/figures/; sub-pixel, ~±0.1 pts; see NOTES.md). CIs are its
+      analysis/figures/; sub-pixel, ~±0.1 pts; see NOTES.md). Opus 5.6 comes
+      from its own card's Figure 8.2.A, the same vintage redrawn. CIs are the
       global 95% ranges (Claude 3.5 Sonnet's is hidden behind the marker).
       Anthropic rerun the ECI fit globally at each release, so values drift
       between vintages (Mythos 5.1: 161.98 in its own card -> 172.62 in the
@@ -103,6 +104,10 @@ MODELS = {
     # (a row with no index and no METR run is skipped everywhere).
     "Claude Mythos 5.2":       (None,                                 None,                               "anthropic"),
     "Claude Fable 5.2":        (None,                                 "Claude Fable 5.2",                 "anthropic"),
+    # Opus 5.6 (Dec 21 2026): AECI from its own card (it was "Model 6" in the
+    # risk update). Epoch hadn't scored it at release; once eci_scores.csv has
+    # the row it joins the ECI<->AECI fit basis like Opus 5 and 5.5.
+    "Claude Opus 5.6":         (None,                                 "Claude Opus 5.6",                  "anthropic"),
     # DELIBERATE EXCEPTION (owner's call, Dec 11 2026; see NOTES.md): the one
     # unreleased internal model on the chart. Every other internal model in
     # the same figure (Models 2 early, 2, 4, 5, 6) stays out. Its AECI is
@@ -194,6 +199,7 @@ PREDICTED_DATES = {
     # System-card date (the card's chart plots the internal-release date,
     # ~Oct 1, as it did for the earlier models).
     "Claude Mythos 5.2":     "2026-11-09",
+    "Claude Opus 5.6":       "2026-12-21",
     "Claude Fable 5.2":      "2026-11-09",
     # Internal date Nov 10 2026 (RSI paper Fig. 1; risk update agrees) + a 45-day
     # release delay (owner's choice, Dec 14). For reference, the Mythos-class

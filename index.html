@@ -117,6 +117,7 @@ const PRED_RAW = [
   { n: "GPT-6.2 Astra",   d: "2026-11-17", basis: "ECI 170.9 (openai lab-adjusted ECI fit)", p: 3756.259012, p80: 645.767985, l: "openai" },
   { n: "Gemini 4 Neon",   d: "2026-11-18", basis: "ECI 170.46 (google lab-adjusted ECI fit)", p: 3023.384579, p80: 661.399716, l: "google" },
   { n: "GPT-6.3 Astra",   d: "2026-12-11", basis: "ECI 174.7 (openai lab-adjusted ECI fit)", p: 6571.275753, p80: 1107.633927, l: "openai" },
+  { n: "Opus 5.6",        d: "2026-12-21", basis: "AECI 182.97", p: 25085.999128, p80: 3747.163683, l: "anthropic" },
   { n: "Model 7 (unreleased)", d: "2026-12-25", basis: "AECI 187.06", p: 45222.399743, p80: 6723.730745, l: "anthropic" },
 ];
 // Hover copy for the prediction-basis buttons. Stats quoted here come from
@@ -231,6 +232,7 @@ const IDX_RAW = [
   { n: "GPT-6.2 Astra",       d: "2026-11-17", eci: 170.9, aeci: 176.86, aeciImp: true, l: "openai" },
   { n: "Gemini 4 Neon",       d: "2026-11-18", eci: 170.46, aeci: 176.34, aeciImp: true, l: "google" },
   { n: "GPT-6.3 Astra",       d: "2026-12-11", eci: 174.7, aeci: 181.38, aeciImp: true, l: "openai" },
+  { n: "Opus 5.6",            d: "2026-12-21", eci: 176.04, aeci: 182.97, eciImp: true, aeciLo: 175.96, aeciHi: 199.64, l: "anthropic" },
   { n: "Model 7 (unreleased)", d: "2026-12-25", eci: 179.47, aeci: 187.06, eciImp: true, aeciLo: 178.94, aeciHi: 206.17, l: "anthropic" },
 ];
 // Internal ("developed") dates from the AECI vintage, for the tooltip.
@@ -252,6 +254,7 @@ const DEV_DATES = {
   "Mythos 5.1":            { dev: "2026-08-16", rel: "released" },
   "Opus 5.5":              { dev: "2026-09-09", rel: "released" },
   "Mythos 5.2":            { dev: "2026-09-22", rel: "released" },
+  "Opus 5.6":              { dev: "2026-11-06", rel: "released" },
   "Model 7 (unreleased)":  { dev: "2026-11-10", rel: "predicted, 45-day delay" },
 };
 // ── One record per model for tooltips, merging M_RAW (measured horizons),
@@ -288,7 +291,7 @@ const LBL = new Set([
   "GPT-5.2", "Opus 4.6", "GPT-5.3 Codex", "Mythos Preview (Early)",
   "Mythos Preview", "Mythos 5", "Fable 5", "GPT-5.6 Sol", "DeepSeek-R1",
   "GLM-5.2", "Kimi K3", "Opus 5", "Mythos 5.1", "Fable 5.1", "GPT-6 Astra",
-  "Opus 5.5", "GPT-6.1 Sol", "Gemini 4 Argon", "Mythos 5.2", "Fable 5.2",
+  "Opus 5.5", "GPT-6.1 Sol", "Gemini 4 Argon", "Mythos 5.2", "Fable 5.2", "Opus 5.6",
   "Kimi K3.1 Pro", "Model 7 (unreleased)", "Gemini 4 Carbon", "GPT-6.2 Astra",
   "Gemini 4 Neon", "GPT-6.3 Astra",
 ]);
@@ -1858,7 +1861,7 @@ function App() {
         {isScore
           ? <p style={{fontSize:12,color:"#666",marginTop:12,lineHeight:1.5,maxWidth:PROSE_W}}>
               Linear Y-axis: {yMode==="eci" ? "Epoch Capabilities Index (public ECI)" :
-              "Anthropic internal ECI (AECI; scores from Anthropic's AI R&D Risk Update, Dec 2026, Fig. 2.1.1.A, digitized; whiskers are its global 95% ranges)"}. Filled dots are
+              "Anthropic internal ECI (AECI; scores from Anthropic's AI R&D Risk Update, Dec 2026, Fig. 2.1.1.A, and for Opus 5.6 its system card, Fig. 8.2.A, digitized; whiskers are its global 95% ranges)"}. Filled dots are
               measured scores; dashed diamonds are imputed through the fitted ECI↔AECI line
               (AECI = {FITS.eciAeci.a.toFixed(2)} + {FITS.eciAeci.b.toFixed(3)}·ECI, within-variant
               Claude pairs){yMode==="aeci" && <>, or — for Claude models missing from the current

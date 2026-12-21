@@ -1,0 +1,30 @@
+{
+  "source": "System Card: Claude Opus 5.6 and Sonnet 5.6 (Dec 21, 2026; anthropic.com/claude-opus-5-6-system-card), p. 220, Figure 8.2.A 'Anthropic ECI over time'. PNG extracted unchanged from the PDF (image xref 1089, 2000x1300).",
+  "image": "opus5.6_card_fig8.2.A.png",
+  "plot_box": [127, 270, 1802, 1192],
+  "y_gridlines": [120, 130, 140, 150, 160, 170, 180, 190, 200, 210],
+  "x_ticks": ["2024-04-01", "2024-07-01", "2024-10-01", "2025-01-01", "2025-04-01", "2025-07-01",
+              "2025-10-01", "2026-01-01", "2026-04-01", "2026-07-01", "2026-10-01", "2027-01-01"],
+  "grid_color": [227, 226, 221],
+  "axis_color": [102, 102, 100],
+  "whisker_color": [185, 183, 174],
+  "bar_color": [189, 184, 236],
+  "ring_colors": [[115, 114, 108], [180, 178, 169], [232, 123, 164]],
+  "marker_radius": 12.5,
+  "ring_width": 4.2,
+  "fill_colors": [[115, 114, 108], [180, 178, 169], [235, 104, 52], [42, 120, 214], [27, 175, 122]],
+  "whiskers": {
+    "Claude Opus 5.6": {"color": [235, 104, 52], "cap_half_width": 7},
+    "Claude Sonnet 5.6": {"color": [232, 123, 164], "cap_half_width": 14}
+  },
+  "markers": [
+    ["Claude 3 Opus", "filled"], ["Claude 3.5 Sonnet", "filled"], ["Claude 3.5 Sonnet (new)", "filled"],
+    ["Claude 3.7 Sonnet", "filled"], ["Claude Opus 4", "filled"], ["Claude Sonnet 4.5", "filled"],
+    ["Claude Opus 4.5", "filled"], ["Claude Opus 4.6", "filled"], ["Mythos Preview (Early)", "filled"],
+    ["Claude Mythos Preview", "filled"], ["Claude Mythos 5", "filled"], ["Model 2 early", "filled"],
+    ["Claude Opus 5", "hollow"], ["Model 2", "filled"], ["Claude Mythos 5.1", "hollow"],
+    ["Claude Opus 5.5", "filled"], ["Claude Sonnet 5.5", "hollow"], ["Claude Mythos 5.2", "filled"],
+    ["Model 4", "filled"], ["Model 5", "hollow"], ["Claude Opus 5.6", "filled"], ["Model 7", "filled"],
+    ["Claude Sonnet 5.6", "hollow"]
+  ]
+}

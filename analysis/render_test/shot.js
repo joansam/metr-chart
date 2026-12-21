@@ -148,6 +148,19 @@ const LOCAL = {
     await page.waitForTimeout(300);
   }
 
+  // Opus 5.6: score from its own card, "developed" date from the same figure.
+  const o56 = await dotOf('Opus 5.6');
+  if (!o56) failures.push('Opus 5.6 dot missing in TH view');
+  else {
+    await page.mouse.move(o56.x, o56.y);
+    await page.waitForTimeout(600);
+    const txt = await page.evaluate(() => document.body.innerText);
+    if (!txt.includes('Nov 6, 2026 (developed), Dec 21, 2026 (released)') || !txt.includes('AECI: 182.97'))
+      failures.push('Opus 5.6 tooltip: dates or AECI missing');
+    await page.mouse.move(60, 60);
+    await page.waitForTimeout(300);
+  }
+
   // Opus 4.8 is missing from the current AECI vintage: its score is converted
   // from the older one, and the tooltip must say so (score line and route).
   const o48 = await dotOf('Opus 4.8');

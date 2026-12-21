@@ -529,6 +529,37 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
     running-max rule now admits Gemini 3.1 Pro (Feb 19; 156.02 -> 156.25),
     which edges past Opus 4.6 (Feb 5; 156.21) by 0.04. AECI unchanged at
     22.67.
+- **Opus 5.6 added, Dec 21 2026 (release day).** Source: System Card for
+  Opus 5.6 and Sonnet 5.6, sec. 8.2, Figure 8.2.A (p. 220).
+  - *Same vintage, so appended, not swapped.* The figure redraws the Dec 17
+    risk-update data (its caption reuses that trend line). Digitized
+    independently, the 16 rows in our file agree to mean +0.015, sd 0.05, max
+    0.08 pts, i.e. digitizing noise. So the file keeps its rows and gains one
+    (`source=opus56_card`), under the existing "mixable when they agree on the
+    models they share" test. Replacing the file whole instead would give 416 h
+    rather than 418 h for Opus 5.6 and lose Mythos 5.2's upper CI end.
+  - *Value.* AECI **182.97** [175.96, 199.64], internal date Nov 6. It was
+    "Model 6" in the risk update (182.86 there). Caveats from the card: the
+    score is the model's first snapshot, plotted at the date of a later one;
+    and METR says the snapshot it tested was stronger on AI R&D than the
+    released model. So the released model's own AECI may differ slightly.
+  - *Prediction.* 418 h p50 / 62 h p80 via the AECI fit. The AECI range alone
+    spans ~150-4,600 h. No METR horizon was published: METR's report uses 10
+    capability tasks and its MCI index instead.
+  - *Fits unchanged* (no METR run, no ECI yet). Epoch had not scored it on
+    Dec 21; when it does, Opus 5.6 joins the ECI<->AECI basis like Opus 5/5.5.
+  - *Frontier trend.* AECI 22.67 -> 22.86 pts/yr (n 15 -> 16). Without Model 7
+    it is 22.21 (was 21.82), so Model 7's display-scope effect is now +0.65.
+  - *Not added:* Sonnet 5.6 (178.14 [172.31, 192.93], Dec 15) and Sonnet 5.5
+    (174.13 [168.64, 187.16], Sep 16), per the flagship-tiers rule. The Epoch
+    file was left for the weekly run; GPT-Ada (OpenAI, limited access, released
+    Dec 21, ECI 177.39) is inside the 3-day wait and would be an ECI record.
+  - *Digitizer changes* (`digitize_figure.py`): several ring colours;
+    per-marker whisker colour and cap width; hollow candidates must cover half
+    the circle and be blank inside (rejects letters and crossing lines); the
+    whisker walk stops after 6 px of empty background, so a label beyond the
+    end is no longer read as a cap. The risk-update figure re-reads
+    identically and the self-test accuracy is unchanged.
 - **METR inside the ECI (checked Oct 4 2026): measured, small, left alone.**
   Epoch's index takes METR Time Horizons' average task score as one of its
   60 benchmarks, so every METR-tested model's public ECI partly encodes the
