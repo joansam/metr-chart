@@ -151,6 +151,9 @@ MODELS = {
     # only; google lab-adjusted fit.
     "Gemini 4 Carbon":         (None,                                 "Gemini 4 Carbon",                  "google"),
     "Gemini 4 Neon":           (None,                                 "Gemini 4 Neon",                    "google"),
+    # Gemini Helium (Dec 18; the cheaper, high-volume line that succeeds Gemini 4
+    # Hydrogen): sole model of its release, added by the weekly-run rule.
+    "Gemini Helium":           (None,                                 "Gemini Helium",                    "google"),
     # Open-weights reference models (open-vs-closed gap): public ECI only, no
     # METR run and no AECI, so they never enter any fit. Their labs have no
     # METR data either, so predictions fall back to the pooled ECI fit.
@@ -222,6 +225,7 @@ PREDICTED_DATES = {
     "Gemini 4 Argon":        "2026-10-13",
     "Gemini 4 Carbon":       "2026-11-10",
     "Gemini 4 Neon":         "2026-11-18",
+    "Gemini Helium":         "2026-12-18",
     "DeepSeek-R1":           "2025-01-20",
     "GLM-5.2":               "2026-06-16",
     "Kimi K3":               "2026-07-16",
@@ -242,6 +246,8 @@ RELEASE_NOTE = {
 # in line with its peers'.
 ECI_NOTE = {
     "GPT-Ada": "provisional: 11 benchmarks",
+    "Claude Opus 5.6": "provisional: 9 benchmarks",
+    "Gemini Helium": "provisional: 9 benchmarks",
 }
 
 # analysis name -> index.html display name, where they differ (so score-mode

@@ -157,6 +157,8 @@ const LOCAL = {
     const txt = await page.evaluate(() => document.body.innerText);
     if (!txt.includes('Nov 6, 2026 (developed), Dec 21, 2026 (released)') || !txt.includes('AECI: 182.97'))
       failures.push('Opus 5.6 tooltip: dates or AECI missing');
+    if (!/ECI: 174\.7\d* \(provisional: \d+ benchmarks\)/.test(txt))
+      failures.push('Opus 5.6 tooltip: measured ECI or its provisional tag missing');
     await page.mouse.move(60, 60);
     await page.waitForTimeout(300);
   }
@@ -170,6 +172,18 @@ const LOCAL = {
     if (!await page.evaluate(() => /ECI: [\d.]+ \(provisional: \d+ benchmarks\)/.test(document.body.innerText)))
       failures.push('GPT-Ada tooltip: provisional tag missing');
     await page.screenshot({ path: 'chart_tooltip_ada.png' });
+    await page.mouse.move(60, 60);
+    await page.waitForTimeout(300);
+  }
+
+  // Gemini Helium, same check: thin Epoch coverage must be flagged.
+  const hel = await dotOf('Gemini Helium');
+  if (!hel) failures.push('Gemini Helium dot missing in TH view');
+  else {
+    await page.mouse.move(hel.x, hel.y);
+    await page.waitForTimeout(600);
+    if (!await page.evaluate(() => /ECI: [\d.]+ \(provisional: \d+ benchmarks\)/.test(document.body.innerText)))
+      failures.push('Gemini Helium tooltip: provisional tag missing');
     await page.mouse.move(60, 60);
     await page.waitForTimeout(300);
   }

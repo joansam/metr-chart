@@ -593,6 +593,44 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
     (Dewi Gould, "Comparing Anthropic's and OpenAI's AI R&D metrics") says
     OpenAI had published no OECI for them. Not checked against OpenAI's own
     Dec 21 documents.
+- **Weekly update, Dec 25 2026.**
+  - *Releases since Dec 21:* none found from Anthropic, OpenAI or Google
+    (Anthropic from its own news page; the other two from web search only,
+    since openai.com is blocked). Carried over from last week: Gemini Helium,
+    now past the 3-day wait and scored by Epoch. Not in Epoch, so not added:
+    Gemini Titanium and GPT-6.2 Cyber (both gated cyber models).
+  - *Gemini Helium added* (Dec 18): ECI **166.72**, 9 benchmarks -> 32 h p50 /
+    7 h p80 via the google lab-adjusted fit. It enters no conversion fit and
+    sets no frontier. It is the sole model of its release, so the weekly
+    rule ("top-ECI model of each release") admits it. Inconsistency to know
+    about: its predecessor Gemini 4 Hydrogen (Nov 12, 165.63) was left out on
+    Dec 17, when the owner picked models by hand.
+  - *Epoch refresh.* Replaced whole; three new rows (Opus 5.6 174.70, Sonnet
+    5.6 168.94, Helium). Charted scores moved by at most 0.14 (GPT-Ada 177.39
+    -> 177.25). Pooled and lab-adjusted ECI->TH unchanged to the precision
+    quoted in the UI.
+  - *Opus 5.6 joined the ECI<->AECI fit* (measured on both; n 10 -> 11), per
+    the uniform rule. -27.62 + 1.1982*ECI -> -29.43 + 1.2111*ECI, R² 0.989 ->
+    0.992. Its ECI rests on only 9 benchmarks (CI 10.2 pts wide), so this is
+    the least settled point in the fit. Before it joined, the line put its
+    AECI at 181.7 vs 182.97 measured (1.3 low). Effect: only the Fable models
+    use this line on the default route. Fable 5 51.5 -> 53.8 h, Fable 5.1
+    80.7 -> 85.2 h, Fable 5.2 222 -> 236 h (+4 to +6%; the refresh alone moves
+    them under 1%). Fable 5.2 now sits 1.5% above Mythos 5.2 (232 h).
+  - *Other predictions (p50):* GPT-Ada 182 -> 179 h, GPT-6.3 Astra 122 ->
+    121 h, everything else within 1%.
+  - *Provisional tags* (`ECI_NOTE`): Opus 5.6 and Helium (9 benchmarks each)
+    join GPT-Ada (still 11).
+  - *Frontier trends:* ECI 17.29 -> 17.27 pts/yr (n=18). Without GPT-Ada it
+    is 17.04, with Opus 5.6 as the record instead. AECI unchanged at 22.86.
+  - *AECI:* no new publication. Anthropic's "Piloting a speed limit on AI
+    self-improvement" (Dec 21) mentions an internal **Model 8** (training
+    finished Dec 3), with no AECI; internal models stay out.
+  - *Model 7* reached its predicted date (Dec 25) with no release found. The
+    date is left as is (45-day rule, owner's choice); re-dating is the owner's
+    call.
+  - *Not checked:* metr.org was blocked by the network policy, so new METR
+    horizons were looked for by web search only (none found).
 - **METR inside the ECI (checked Oct 4 2026): measured, small, left alone.**
   Epoch's index takes METR Time Horizons' average task score as one of its
   60 benchmarks, so every METR-tested model's public ECI partly encodes the
