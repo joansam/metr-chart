@@ -157,7 +157,7 @@ const LOCAL = {
     const txt = await page.evaluate(() => document.body.innerText);
     if (!txt.includes('Nov 6, 2026 (developed), Dec 21, 2026 (released)') || !txt.includes('AECI: 182.97'))
       failures.push('Opus 5.6 tooltip: dates or AECI missing');
-    if (!/ECI: 174\.7\d* \(provisional: \d+ benchmarks\)/.test(txt))
+    if (!/ECI: [\d.]+ \(provisional: \d+ benchmarks\)/.test(txt))
       failures.push('Opus 5.6 tooltip: measured ECI or its provisional tag missing');
     await page.mouse.move(60, 60);
     await page.waitForTimeout(300);

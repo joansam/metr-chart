@@ -631,6 +631,45 @@ reproduced exactly by `eci_conversions.py` / `aeci_metr_conversion.py`.
     call.
   - *Not checked:* metr.org was blocked by the network policy, so new METR
     horizons were looked for by web search only (none found).
+- **Weekly update, Jan 1 2027.**
+  - *Releases since Dec 25:* none found (Anthropic from its news and
+    system-card pages; OpenAI and Google by web search only, their sites are
+    blocked). No models added. No new AECI publication.
+  - *Epoch refresh.* Replaced whole, because the late-December models were
+    scored on partial suites. Opus 5.6 **174.70 -> 176.46** (9 -> 11
+    benchmarks), Helium 166.72 -> 167.00 (9 -> 12), GPT-Ada 177.25 -> 177.67
+    (still 11), GPT-6.3 Astra 174.66 -> 174.50 (15 -> 18), Fable 5.2 172.09
+    -> 172.61. Everything else on the chart moved < 0.5. Two rows dropped by
+    Epoch (Gemini 2.5 Flash Sep 2025, GPT-3.5 Turbo Jan 2024) and two added
+    (DeepSeek V4.1 Flash 1214, MiMo-V2.6 Pro); none is on the chart.
+  - *Fits.* Pooled ECI->TH 4.67 -> 4.69 pts/doubling (R² 0.974); lab-adjusted
+    slope 0.1508 -> 0.1503 (R² 0.983). ECI<->AECI -29.43 + 1.2111*ECI ->
+    -25.79 + 1.1848*ECI (n=11, R² 0.993). AECI->TH unchanged.
+  - *Opus 5.6 is the swing point in ECI<->AECI.* Holding it at its old 174.70
+    would have given Fable 5 / 5.1 / 5.2 = 54 / 88 / 251 h; with the new score
+    they are 50 / 81 / 227 h. So Dec 25's +4-6% on the Fables has mostly
+    reversed: a partial-suite score moved them and the fuller one moved them
+    back. The 3-day wait does not guarantee a settled score.
+  - *Other predictions (p50):* GPT-6.2 Astra 70 -> 74 h, GPT-6.3 Astra 121 ->
+    116 h, GPT-Ada 179 -> 187 h; the rest within about 3%. Measured-AECI
+    models unchanged.
+  - *Frontier trends:* ECI 17.27 -> 17.40 pts/yr (n=18; 17.29 without
+    GPT-Ada). AECI unchanged at 22.86.
+  - *Model 7* is now a week past its predicted date with no release found.
+    Left as is pending the owner's call.
+  - **METR's Nov 20 2026 update: not on the chart, and missed by the weekly
+    runs until now.** Second-hand only (metr.org is blocked): p50 on TH1.1 and
+    TH2 tasks pooled is **40.3 h for GPT-6 Astra** [13, 2,645] and **39 h for
+    Opus 5.5** [12, 1,253]; ~29-32 h under alternative human-time estimates;
+    doubling every 3.61 months [2.08, 4.94]. No p80 found. Our last
+    predictions before it came out: GPT-6 Astra 47.1 h (Nov 13; 17% high),
+    Opus 5.5 177 h (Nov 9; 4.5x high, though inside METR's interval).
+    Caveat: our predictions are on the TH1.1 scale. Search text of METR's post
+    (metr.org/blog/2026-11-20-q4-2026-capability-update) says TH2 is harder,
+    so any given model scores lower on the combined suite than on TH1.1
+    alone, which explains an unknown part of the gap. Not yet a clean test. Not acted on: no fit, data or
+    ledger "actual" rows changed. Next step is METR's own data file, then a
+    decision on whether the pooled scale can replace or sit beside TH1.1.
 - **METR inside the ECI (checked Oct 4 2026): measured, small, left alone.**
   Epoch's index takes METR Time Horizons' average task score as one of its
   60 benchmarks, so every METR-tested model's public ECI partly encodes the

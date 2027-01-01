@@ -246,8 +246,8 @@ RELEASE_NOTE = {
 # in line with its peers'.
 ECI_NOTE = {
     "GPT-Ada": "provisional: 11 benchmarks",
-    "Claude Opus 5.6": "provisional: 9 benchmarks",
-    "Gemini Helium": "provisional: 9 benchmarks",
+    "Claude Opus 5.6": "provisional: 11 benchmarks",
+    "Gemini Helium": "provisional: 12 benchmarks",
 }
 
 # analysis name -> index.html display name, where they differ (so score-mode
